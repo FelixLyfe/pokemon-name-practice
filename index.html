@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff9e9">
+<meta name="color-scheme" content="light">
+<meta name="description" content="前两世代 251 种宝可梦看图认名练习。随机不重复，可分世代练习，也可以集中复习错题。">
+<title>宝可梦训练室 · 道馆认名练习</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' stroke='%2321293e' stroke-width='3' fill='white'/%3E%3Cpath fill='%23ff574c' stroke='%2321293e' stroke-width='3' d='M2 20a18 18 0 0 1 36 0Z'/%3E%3Ccircle cx='20' cy='20' r='6' fill='white' stroke='%2321293e' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs>
+  <symbol id="ball" viewBox="0 0 48 48"><g transform="rotate(-24 24 24)" stroke="#1d2639" stroke-width="3.5"><circle cx="24" cy="24" r="20.5" fill="#fff"/>
+    <path d="M3.5 24a20.5 20.5 0 1 1 41 0Z" fill="#ff584c"/>
+    <path d="M6.5 30q17 19 35-1.6A18.5 18.5 0 0 1 6.5 30" fill="#dae3f3" stroke="none"/>
+    <path d="M11 17q2-4 7-6" fill="none" stroke-width="3" stroke-linecap="round" stroke="#ffbbb1"/>
+    <circle cx="24" cy="24" r="7.4" fill="#fff"/><circle cx="24" cy="24" r="3" fill="#e2e7ed" stroke="none"/></g></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M4.2 19.7V6A2.8 2.8 0 0 1 7 3.2h12.8v14H7a2.3 2.3 0 1 0 0 4.6h12.8M18.7 17.6v3.9M9 8.4h6"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9ZM15.6 8.7q3.1 3.3 0 6.6M18.6 5.9q5.5 6.1 0 12.2"/></symbol>
+  <symbol id="mute" viewBox="0 0 24 24"><path d="M2 9v6h4l5 4V5L6 9ZM16 10l5 5M21 10l-5 5"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><path d="M7.3 8a4.7 4.7 0 1 1 7.6 3.5c-1.8 1.2-2.9 1.5-2.9 3.5" stroke-width="2.7"/><circle cx="12" cy="19.8" r="1.6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path d="M3.5 12h17m-7-7 7 7-7 7" stroke-width="2.6"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M3 5v6h6M3.6 10a8.4 8.4 0 1 1 .7 6"/></symbol>
+  <symbol id="magnify" viewBox="0 0 24 24"><circle cx="10.4" cy="10.4" r="6.9"/><path d="m15.7 15.7 5.1 5.1M7.6 10.4h5.6m-2.8-2.8v5.6"/></symbol>
+  <symbol id="bulb" viewBox="0 0 24 24"><path fill="#ffda50" d="M9 17c-.7-3.3-4-3.6-4-8a7 7 0 1 1 14 0c0 4.4-3.3 4.7-4 8Z"/><path d="M10 20h4M11 22h2M12 17v-5l-2-2m2 2 2-2"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M1.7 12C6 3 18 3 22.3 12 18 21 6 21 1.7 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="pencil" viewBox="0 0 24 24"><path d="m4.6 14.6-1 5.7 5.8-1.1L21 7.6q1-1.3-1.2-3.5t-3.5-1.2Zm9.7-9.5 4.6 4.6M4.6 14.6l4.8 4.6"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-width="3"/></symbol>
+  <symbol id="fire" viewBox="0 0 28 30"><path d="M6 10q0 4 3.1 5.2C7.4 8.7 14.2 7.4 13 1.8c5.4 2.4 7.9 7 6.5 12.5 1.4-.6 3-2.2 3.2-3.9 6.3 10.4-1.1 17.5-8.8 17.5C4 27.9-.1 18.4 6 10Z" fill="#ff6749" stroke-width="2.1"/><path fill="#ffdd49" stroke="none" d="M14.2 14c.2 3.4 4 4.3 4 8a4.4 4.4 0 1 1-8.8-.2c.2-3.2 3.2-4 4.8-7.8Z"/></symbol>
+  <symbol id="target" viewBox="0 0 30 30"><circle cx="14" cy="16" r="11.6" fill="white"/><circle cx="14" cy="16" r="7.1" fill="#ff7665"/><circle cx="14" cy="16" r="2.3" stroke="none" fill="white"/><path d="M14 16 24 6"/><path d="M22 8V4.9L26 1l.3 3 3 .3-4 3.9Z" fill="#ffc934" stroke-width="1.6"/></symbol>
+  <symbol viewBox="0 0 38 46" id="spark"><path fill="#ffdf4d" stroke="#263049" stroke-width="2.5" stroke-linejoin="round" d="M19 2C16 17 14 19 2 23c12 3 15 8 17 21 3-14 6-18 17-21C24 20 22 16 19 2Z"/></symbol>
+ </defs>
+</svg>
+<header><div class="container top">
+ <h1><svg viewBox="0 0 67 49" width="64" height="49" aria-hidden="true"><path d="M4 15h13M0 24h12M8 33h8" stroke="#20283a" stroke-width="3.6" stroke-linecap="round"/><use href="#ball" x="14" y="1" width="47" height="47"/><use href="#spark" x="51" y="0" width="16" height="19"/></svg>宝可梦训练室</h1>
+ <nav aria-label="练习工具">
+  <button class="cap" id="mistakes"><svg><use href="#book"/></svg>错题本<span id="missCount">0</span></button>
+  <button class="cap round" id="audio" aria-label="开启音效" aria-pressed="false"><svg><use href="#mute"/></svg></button>
+  <button class="cap round" id="how" title="练习说明" aria-label="练习说明"><svg><use href="#help"/></svg></button>
+ </nav>
+</div></header>
+<main class="container">
+ <div class="bar">
+  <div id="modes" aria-label="选择出题范围" role="group">
+   <button data-mode="all" aria-pressed="true">全部<span>251</span></button>
+   <button data-mode="1" aria-pressed="false">第一世代<span>151</span></button>
+   <button data-mode="2" aria-pressed="false">第二世代<span>100</span></button>
+  </div>
+  <div id="reviewBar" hidden><button class="cap" id="leaveReview"><svg class="back"><use href="#go"/></svg>退出复习</button><b>错题复习</b></div>
+  <div class="stats">
+   <span><svg><use href="#fire"/></svg>连对<b id="streak">0</b></span>
+   <i></i>
+   <span><svg><use href="#target"/></svg>正确率<b id="accuracy">—</b></span>
+  </div>
+ </div>
+ <section class="card" aria-label="看图认名">
+  <div class="scene">
+   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560" preserveAspectRatio="none" width="100%" height="100%" class="field" aria-hidden="true">
+ <defs>
+  <linearGradient id="air" x2="0" y2="1"><stop stop-color="#83d8ff"/><stop offset=".79" stop-color="#d4f6ff"/><stop offset="1" stop-color="#fffddc"/></linearGradient>
+  <linearGradient id="grass" x2=".2" y2="1"><stop stop-color="#e1f696"/><stop offset=".52" stop-color="#c8ee7b"/><stop offset="1" stop-color="#a5de70"/></linearGradient>
+  <pattern id="print" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(35)"><circle cx="3" cy="3" r="1.25" fill="white"/></pattern>
+  <linearGradient id="halftone" x2="0" y2="1"><stop/><stop offset="1" stop-color="white"/></linearGradient>
+  <path id="cloud" d="M0 48q1-8 19-9 5-22 27-17C52-7 99-10 107 25q19-9 27 11 32-5 35 12Z"/>
+  <path id="fluff" d="M0 85Q5 54 38 55q6-27 34-23c16-47 91-43 99 11q29-8 44 15 30-9 38 13 32-3 40 14Z"/>
+  <path id="tuft" d="M0 15Q-2 4-10 0Q1 1 4 9Q4-2 14-6Q9 2 8 11Q12 6 21 6Q14 10 13 15Z"/>
+  <g id="flower"><path d="M2 22Q0 5 0 0M0 17q-5-8-13-8 3 9 13 8M1 13Q3 6 12 5Q10 12 1 13" stroke="#61b875" stroke-width="2.4" fill="#61b875" stroke-linecap="round"/>
+   <path d="M0-5C-6-16-14-7-7-2C-20-1-12 11-4 5C-4 18 9 14 6 5C18 11 20-2 8-2C17-11 6-17 0-5" fill="currentColor"/><circle r="4.8" fill="#f5ac36"/></g>
+  <g id="fir"><path d="M0 0L-12 39L-6 36L-20 68L-11 64L-29 100H27L12 63L20 68L7 36L12 39Z"/></g>
+  <g id="grove"><use href="#fir" transform="translate(0 16) scale(.61)"/><use href="#fir" transform="translate(21 33) scale(.54)"/><use href="#fir" transform="translate(46) scale(.87)"/><use href="#fir" transform="translate(70 28) scale(.62)"/><use href="#fir" transform="translate(90 21) scale(.65)"/></g>
+ </defs>
+ <path fill="url(#air)" d="M0 0H600V405H0Z"/>
+ <path fill="url(#print)" opacity=".2" d="M0 0H420L0 280ZM600 0H520L600 80Z"/>
+ <g fill="#eefcff"><use href="#cloud" transform="translate(272 32) scale(.49)"/><use href="#cloud" transform="translate(410 167) scale(.58)"/><use href="#cloud" transform="translate(70 204) scale(.58)"/></g>
+ <g fill="#fff"><use href="#fluff" transform="translate(-84 50) scale(1.06)"/><use href="#fluff" transform="translate(426 67) scale(.99)"/><path d="M0 123h223q-10 15-150 15H0Z" opacity=".87"/><path d="M425 150h175v7H490Z" opacity=".8"/></g>
+ <g fill="#fff" opacity=".88"><use href="#cloud" transform="translate(-71 158) scale(.77)"/><use href="#cloud" transform="translate(553 190) scale(.6)"/>
+ <path d="M0 233q35-3 49 18 16-9 30 10 34-8 56 21 37-20 64 13 90-39 129 6 8-7 23-7 24-22 45-17 56-28 75-3 19-19 43-13 22-27 47-20 21-30 39-23V390H0Z" opacity=".7"/></g>
+ <path fill="#8ddacc" d="M0 251q52 3 119 59 62-36 117-17t83 9q70-53 116-24t77 26Q557 257 600 250V409H0Z"/>
+ <path fill="#67c5b6" d="M0 277q47-1 106 31t108 34q101-58 197-18 55-45 96-44t93-21V419H0Z"/>
+ <path fill="#97ddad" d="M0 284q58-15 144 43t183 18q41 3 66-15 33-19 55-18 69 2 152 33v76H0Z"/>
+ <g fill="#51b394"><use href="#grove" transform="translate(-17 260) scale(.99)"/><use href="#grove" transform="translate(87 305) scale(.63)"/><use href="#grove" transform="translate(446 287) scale(.88)"/><use href="#grove" transform="translate(519 250) scale(1.2)"/></g>
+ <g fill="#70c991"><use href="#grove" transform="translate(-48 285) scale(1.2)"/><use href="#grove" transform="translate(66 300) scale(.87)"/><use href="#grove" transform="translate(431 305) scale(.78)"/><use href="#grove" transform="translate(527 294) scale(.95)"/></g>
+ <path fill="#4db785" d="M0 324q20-7 38 14 25-19 47 7 19-13 41 7 14-10 31 1 33-15 44 4 78-16 123 3 26-21 65-9 30-15 49-5 20-25 49-9 37-23 59-6 31-32 54-19V450H0Z"/>
+ <path fill="#97d96f" d="M0 349Q20 346 30 365Q57 342 90 356Q130 355 146 373Q213 350 254 374Q315 379 381 363Q423 348 486 369Q564 341 600 347V478H0Z"/>
+ <path fill="url(#grass)" d="M0 386Q276 346 600 385V560H0Z"/>
+ <path fill="#ecffa5" d="M0 385Q225 359 460 375Q96 373 92 401Z"/>
+ <path fill="#ebfc9e" d="M600 395q-111-19-205-9 110 1 158 16Z"/>
+ <g fill="#9cd869"><ellipse cx="82" cy="419" rx="31" ry="4"/><ellipse cx="508" cy="431" rx="17" ry="3"/><ellipse cx="439" cy="498" rx="39" ry="5"/><ellipse cx="211" cy="514" rx="17" ry="4"/><ellipse cx="147" cy="489" rx="33" ry="4"/></g>
+ <g fill="#82cd64"><use href="#tuft" transform="translate(48 395) scale(.64)"/><use href="#tuft" transform="translate(145 443) scale(.8)"/><use href="#tuft" transform="translate(504 405) scale(.54)"/><use href="#tuft" transform="translate(545 446) scale(.97)"/>
+ <use href="#tuft" transform="translate(378 518) scale(.9)"/><use href="#tuft" transform="translate(93 471) scale(1.1)"/></g>
+ <g color="#fff9db"><use href="#flower" transform="translate(55 440) rotate(-15) scale(.65)"/><use href="#flower" transform="translate(74 447) rotate(15) scale(.49)"/>
+ <use href="#flower" transform="translate(503 468) rotate(20) scale(.74)"/><use href="#flower" transform="translate(482 476) rotate(-9) scale(.54)"/></g>
+ <g fill="#fffab2"><ellipse cx="140" cy="420" rx="6" ry="2.5"/><ellipse cx="464" cy="407" rx="5" ry="2.5"/><ellipse cx="171" cy="468" rx="9" ry="2.5"/><ellipse cx="164" cy="532" rx="10" ry="3.5"/><ellipse cx="455" cy="532" rx="6" ry="2"/></g>
+ <path fill="#77ce76" d="M0 451q33 0 43 33 28-8 54 23 52-6 69 53H0Zm600-2q-42-5-58 39-27 4-44 31-51 1-61 41h163Z"/>
+ <path fill="#49b684" d="M0 455q25 13 28 49 3-10 25-16l-4 29q36-18 66 10l-22 8q56-3 76 25H0Zm600 19q-21 3-29 42-8-26-30-29 0 19 8 32-39-12-57 12 18-3 22 5-42-5-65 24h151Z"/>
+ <g color="#fff"><use href="#flower" transform="translate(46 514) rotate(-15) scale(1.23)"/><use href="#flower" transform="translate(77 538) rotate(14) scale(.83)"/><use href="#flower" transform="translate(544 533) rotate(-17) scale(1.22)"/></g>
+ <g color="#ffec63"><use href="#flower" transform="translate(581 505) rotate(8) scale(1.15)"/><use href="#flower" transform="translate(116 503) rotate(14) scale(.68)"/></g>
+</svg>
+
+   <div class="cast"></div>
+   <svg class="shine s1"><use href="#spark"/></svg><svg class="shine s2"><use href="#spark"/></svg>
+   <svg class="shine s3"><use href="#spark"/></svg>
+   <div class="sprite"><img id="mon" alt="待辨认的宝可梦" draggable="false"></div>
+   <button hidden class="cap" id="imageFail" style="position:absolute;top:43%;left:50%;transform:translateX(-50%)">图片加载失败，点此重试</button><button class="round" title="放大图片" id="enlarge" aria-label="放大图片"><svg><use href="#magnify"/></svg></button>
+  </div>
+  <div class="panel">
+   <div class="contents">
+    <div class="progress">
+     <div class="counter">第 <strong id="num">1</strong><span class="slash">/</span><span id="total">251</span> 题</div>
+     <div class="track" role="progressbar" aria-label="本轮已答题数" aria-valuemin="0"><div id="fill"><svg><use href="#ball"/></svg></div></div>
+    </div>
+    <form id="quiz" autocomplete="off">
+     <h2 id="question"><span>这是谁？</span><svg viewBox="0 0 38 43" aria-hidden="true"><path d="M5 18 10 2l5 2-7 15ZM15 25 30 10l4 5-17 13ZM20 34l15-4 .8 5-15.5 1Z" fill="#ffcd28" stroke="#20283a" stroke-width="1.7" stroke-linejoin="round"/></svg></h2>
+     <p class="clue" id="clue" hidden></p>
+     <div class="entry"><svg><use href="#pencil"/></svg><input id="answer" type="text" name="answer" maxlength="24" autocapitalize="none" enterkeyhint="send" autocorrect="off" spellcheck="false" autocomplete="off" aria-label="宝可梦的中文名" placeholder="输入宝可梦的中文名"></div>
+     <button class="primary" id="submit" type="submit">提交答案 <svg><use href="#go"/></svg></button>
+     <div class="links">
+      <button type="button" id="hint"><svg><use href="#bulb"/></svg><span>给点提示</span></button>
+      <i></i>
+      <button type="button" id="reveal"><svg><use href="#eye"/></svg>查看答案</button>
+     </div>
+    </form>
+    <div id="feedback" hidden>
+     <div id="verdict"><svg><use href="#check"/></svg><span></span></div>
+     <h2 id="solution"></h2>
+     <p class="detail" id="detail"></p>
+     <button class="primary" id="next"><span>下一题</span> <svg><use href="#go"/></svg></button>
+     <p id="note"></p>
+    </div>
+    <div id="summary" hidden>
+     <h2>本轮完成！</h2>
+     <p id="score"></p>
+     <button class="primary" id="again">再练一轮 <svg><use href="#reset"/></svg></button>
+     <button id="endReview" class="sub"></button>
+    </div>
+   </div>
+  </div>
+ </section>
+ <div class="under">
+  <div class="shortcut">按 <kbd>Enter ↵</kbd> 提交答案或进入下一题</div>
+  <span id="storageWarning" hidden>当前浏览器仅能在本次打开期间保存记录</span>
+  <button id="reset"><svg><use href="#reset"/></svg>重新开始</button>
+ </div>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle">
+ <div class="modalHead"><h2 id="modalTitle"></h2><button id="closeModal" class="round" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+ <div id="modalBody"></div>
+ <div id="modalActions"></div>
+</dialog>
+<div id="status" class="sr" aria-live="polite" aria-atomic="true"></div>
+<script src="./dex.js"></script>
+<script src="./quiz.js"></script>
+</body>
+</html>
