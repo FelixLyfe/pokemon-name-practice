@@ -24,7 +24,7 @@
   <symbol id="help" viewBox="0 0 24 24"><path d="M7.3 8a4.7 4.7 0 1 1 7.6 3.5c-1.8 1.2-2.9 1.5-2.9 3.5" stroke-width="2.7"/><circle cx="12" cy="19.8" r="1.6" fill="currentColor" stroke="none"/></symbol>
   <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="go" viewBox="0 0 24 24"><path d="M3.5 12h17m-7-7 7 7-7 7" stroke-width="2.6"/></symbol>
-  <symbol id="reset" viewBox="0 0 24 24"><path d="M3 5v6h6M3.6 10a8.4 8.4 0 1 1 .7 6"/></symbol>
+  <symbol id="restart-icon" viewBox="0 0 24 24"><path d="M3 5v6h6M3.6 10a8.4 8.4 0 1 1 .7 6"/></symbol>
   <symbol id="magnify" viewBox="0 0 24 24"><circle cx="10.4" cy="10.4" r="6.9"/><path d="m15.7 15.7 5.1 5.1M7.6 10.4h5.6m-2.8-2.8v5.6"/></symbol>
   <symbol id="bulb" viewBox="0 0 24 24"><path fill="#ffda50" d="M9 17c-.7-3.3-4-3.6-4-8a7 7 0 1 1 14 0c0 4.4-3.3 4.7-4 8Z"/><path d="M10 20h4M11 22h2M12 17v-5l-2-2m2 2 2-2"/></symbol>
   <symbol id="eye" viewBox="0 0 24 24"><path d="M1.7 12C6 3 18 3 22.3 12 18 21 6 21 1.7 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
@@ -134,7 +134,7 @@
     <div id="summary" hidden>
      <h2>本轮完成！</h2>
      <p id="score"></p>
-     <button class="primary" id="again">再练一轮 <svg><use href="#reset"/></svg></button>
+     <button class="primary" id="again">再练一轮 <svg><use href="#restart-icon"/></svg></button>
      <button id="endReview" class="sub"></button>
     </div>
    </div>
@@ -143,7 +143,7 @@
  <div class="under">
   <div class="shortcut">按 <kbd>Enter ↵</kbd> 提交答案或进入下一题</div>
   <span id="storageWarning" hidden>当前浏览器仅能在本次打开期间保存记录</span>
-  <button id="reset"><svg><use href="#reset"/></svg>重新开始</button>
+  <button id="reset"><svg><use href="#restart-icon"/></svg>重新开始</button>
  </div>
 </main>
 <dialog id="modal" aria-labelledby="modalTitle">

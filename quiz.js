@@ -116,7 +116,8 @@ function render() {
   document.querySelectorAll('[data-mode]').forEach(btn=>btn.setAttribute('aria-pressed',String(state.mode===btn.dataset.mode)));
   $('streak').textContent=r.streak;
   $('streak').parentElement.title='本轮连续答对 '+r.streak+' 题';
-  $('accuracy').textContent=taken ? (Math.round(100*r.correct/taken)+'%') : '—';
+  const rate=r.correct===taken ? 100 : Math.min(99,Math.round(100*r.correct/taken));
+  $('accuracy').textContent=taken ? rate+'%' : '—';
   $('accuracy').parentElement.title='本轮答对 '+r.correct+' / '+taken+' 题';
   $('num').textContent=r.pos+1;
   $('total').textContent=length;
@@ -135,7 +136,7 @@ function render() {
     $('summary').querySelector('h2').textContent=isReview()?'复习完成！':'本轮完成！';
     $('score').textContent='共 '+length+' 题，答对 '+r.correct+' 题，最高连对 '+r.best+' 题。';
     $('again').hidden=isReview()&&!mistakes().length;
-    $('again').innerHTML=(isReview()?'再练剩余错题':'再练一轮')+symbol('reset');
+    $('again').innerHTML=(isReview()?'再练剩余错题':'再练一轮')+symbol('restart-icon');
     $('endReview').hidden=!isReview()&&!mistakes().length;
     $('endReview').textContent=isReview()?'返回原练习':'复习错题（'+mistakes().length+'）';
     $('status').textContent=$('score').textContent;
