@@ -1,36 +1,64 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const allIds = DEX.slice(1).map(p => p.id);
-const storageKey = 'pokemon-name-practice.v1';
-const normalModes = ['all','1','2'];
-const normalize = str => str.normalize('NFKC').replace(/\s+/gu,'');
-const mistakes = () => Object.keys(state.errors).map(Number).filter(id => DEX[id]);
+const storageKey = 'pokemon-name-practice.v2';
+const allGens = '123456789';
+const genName = gen => '第'+'一二三四五六七八九'[gen-1]+'世代';
+const genIcons = [1,155,258,393,495,653,722,816,909];
+const normalize = str => str.normalize('NFKC').replace(/[\s:·・]/gu,'');
+const includesSpecies = (mode,id) => mode==='all' || mode.includes(String(DEX[id].gen));
+const mistakes = () => Object.keys(state.errors).map(Number).filter(id => DEX[id] && includesSpecies(state.base,id));
 const round = () => state.rounds[state.mode];
 const isReview = () => state.mode === 'review';
 const current = () => DEX[round().order[round().pos]];
-const generalPool = mode => mode === 'all' ? allIds : allIds.filter(id => DEX[id].gen === Number(mode));
+const generalPool = mode => mode === 'all' ? allIds : allIds.filter(id => includesSpecies(mode,id));
 const padded = id => '#' + String(id).padStart(3,'0');
-const generation = id => DEX[id].gen === 1 ? '第一世代' : '第二世代';
+const generation = id => genName(DEX[id].gen);
 const symbol = name => '<svg aria-hidden="true"><use href="#'+name+'"/></svg>';
 let state = restore();
 let audioContext, preloaded, composing = false;
 
+// A combination always has one key, regardless of the order in which it was selected.
+function scopeKey(gens) {
+  const digits=Array.from(allGens).filter(n=>gens.includes(n)).join('');
+  return digits===allGens ? 'all' : digits;
+}
+function scopeName(mode) {
+  if (mode==='all') return '全部九代';
+  if (mode==='12') return '前两代';
+  return mode.length===1 ? genName(Number(mode)) : '第 '+[...mode].join('、')+' 代';
+}
 function restore() {
+  const initial={mode:'all',base:'all',rounds:{},errors:{},sound:false};
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey));
-    if (saved && [...normalModes, 'review'].includes(saved.mode) && normalModes.includes(saved.base)
-        && saved.errors && saved.rounds?.[saved.mode]) {
-      for (const [mode,r] of Object.entries(saved.rounds)) {
-        const ids = new Set(r.order);
-        if (ids.size !== r.order.length || !r.order.every(id => Number.isInteger(id) && DEX[id])
-            || !Number.isInteger(r.pos) || !r.order[r.pos]) throw Error('Invalid round');
-        if (normalModes.includes(mode) && (generalPool(mode).length !== ids.size ||
-            !generalPool(mode).every(id => ids.has(id)))) throw Error('Invalid pool');
-      }
-      return saved;
+    const stored = localStorage.getItem(storageKey);
+    const saved = JSON.parse(stored || localStorage.getItem('pokemon-name-practice.v1'));
+    if (!saved?.rounds) return initial;
+    // In v1 the "all" round only covered generations 1 and 2.
+    if (!stored) {
+      if (saved.rounds.all) saved.rounds['12']=saved.rounds.all;
+      delete saved.rounds.all;
+      if (saved.base==='all') saved.base='12';
+      if (saved.mode==='all') saved.mode='12';
     }
+    initial.sound=!!saved.sound;
+    for(const [key,count] of Object.entries(saved.errors||{})){
+      if(DEX[Number(key)] && Number.isInteger(count) && count>0) initial.errors[Number(key)]=count;
+    }
+    for (const [mode,r] of Object.entries(saved.rounds)) {
+      if (mode!=='review' && mode!=='all' && (!mode || scopeKey(mode)!==mode)) continue;
+      if (!Array.isArray(r?.order) || !Number.isInteger(r.pos) || !r.order[r.pos]) continue;
+      const ids=new Set(r.order);
+      if (ids.size!==r.order.length || !r.order.every(id=>Number.isInteger(id)&&DEX[id])) continue;
+      if (mode!=='review' && (ids.size!==generalPool(mode).length || !r.order.every(id=>includesSpecies(mode,id)))) continue;
+      initial.rounds[mode]=r;
+    }
+    if (saved.base!=='review' && Object.hasOwn(initial.rounds,saved.base)) initial.base=saved.base;
+    const review=initial.rounds.review;
+    initial.mode=saved.mode==='review' && review?.order.every(id=>includesSpecies(initial.base,id))
+      ? 'review' : initial.base;
   } catch {}
-  return {mode:'all',base:'all',rounds:{},errors:{},sound:false};
+  return initial;
 }
 function save() {
   try { localStorage.setItem(storageKey,JSON.stringify(state)); }
@@ -114,6 +142,12 @@ function render() {
   $('modes').hidden=isReview();
   $('reviewBar').hidden=!isReview();
   document.querySelectorAll('[data-mode]').forEach(btn=>btn.setAttribute('aria-pressed',String(state.mode===btn.dataset.mode)));
+  const custom=state.base!=='all' && state.base!=='12';
+  $('custom').setAttribute('aria-pressed',String(custom));
+  $('custom').title='自定义世代，当前为'+scopeName(state.base);
+  $('selectedGens').hidden=!custom;
+  $('mobileScope').hidden=!custom;
+  $('selectedGens').textContent=$('mobileScope').textContent=scopeName(state.base);
   $('streak').textContent=r.streak;
   $('streak').parentElement.title='本轮连续答对 '+r.streak+' 题';
   const rate=r.correct===taken ? 100 : Math.min(99,Math.round(100*r.correct/taken));
@@ -233,7 +267,53 @@ function action(label,onclick,primary=true,id='') {
   b.textContent=label;
   b.onclick=()=>{modal.close();onclick?.();};
   $('modalActions').appendChild(b);
+  return b;
 }
+$('custom').onclick=()=>{
+  openModal('自定义世代');
+  $('modalBody').append($('scopePicker').content.cloneNode(true));
+  const grid=$('genGrid');
+  const inputs=[];
+  for (const digit of allGens) {
+    const gen=Number(digit);
+    const tile=document.createElement('label');
+    tile.innerHTML='<input type="checkbox"><span class="tick">'+symbol('check')+
+      '</span><img alt=""><b></b><span class="genSize"></span>';
+    const input=tile.querySelector('input');
+    input.value=digit;
+    input.setAttribute('aria-label',genName(gen));
+    tile.querySelector('img').src=DEX[genIcons[gen-1]].src;
+    tile.querySelector('b').textContent=genName(gen);
+    tile.querySelector('.genSize').textContent=generalPool(digit).length+' 种';
+    inputs.push(input);
+    grid.appendChild(tile);
+  }
+  let draft;
+  action('取消',null,false);
+  const apply=action('开始练习',()=>{
+    if(draft && draft!==state.base) switchMode(draft);
+  },true,'applyScope');
+  function refresh(){
+    const checked=inputs.filter(input=>input.checked);
+    draft=scopeKey(checked.map(input=>input.value));
+    const count=generalPool(draft).length;
+    const saved=state.rounds[draft];
+    apply.disabled=!checked.length;
+    apply.textContent=draft===state.base?'继续练习':saved?.complete?'查看成绩':saved?'继续练习':'开始练习';
+    document.querySelector('.pickerSummary').textContent=checked.length
+      ? '已选 '+checked.length+' 个世代，共 '+count+' 种'+(saved&&!saved.complete&&saved.pos?' · 第 '+(saved.pos+1)+' 题':'')
+      : '请至少选择一个世代';
+  }
+  function select(mode){
+    for (const input of inputs) input.checked=mode==='all'||mode.includes(input.value);
+    refresh();
+  }
+  grid.onchange=refresh;
+  for(const button of document.querySelectorAll('[data-preset]')){
+    button.onclick=()=>select(button.dataset.preset);
+  }
+  select(state.base);
+};
 $('closeModal').onclick=()=>modal.close();
 modal.addEventListener('click',e=>{
   if(e.target!==modal)return;
@@ -254,17 +334,23 @@ $('reset').onclick=()=>{
   action('重新开始',()=>switchMode(state.mode,true));
 };
 $('how').onclick=()=>{
-  openModal('练习说明','<h3>看图说名字</h3><p>从第一、第二世代的 251 种宝可梦中随机出题，每轮不重复。输入图鉴里的简体中文名，按回车提交，再按一次进入下一题。</p>'+
+  openModal('练习说明','<h3>选择练习范围</h3><p>全部九代共 1,025 种，前两代共 251 种。点「自定义」可任意组合世代，每轮随机出题，不会重复。</p>'+
+   '<h3>看图说名字</h3><p>输入图鉴里的简体中文名，中点和冒号可以省略。按回车提交，再按一次进入下一题。</p>'+
    '<h3>想不起来时</h3><p>点「给点提示」看首字和字数。答错或直接查看答案都会计入错题。进入错题复习后，答对就会自动移出错题本。</p>'+
-   '<h3>随时接着练</h3><p>三个出题范围分别保存进度。练习记录仅保存在当前浏览器，清除网站数据会重置记录。</p>'+
+   '<h3>随时接着练</h3><p>每种组合分别保存进度。错题本只显示当前范围内的错题，切到「全部」可查看所有错题。记录仅保存在当前浏览器，清除网站数据会重置记录。</p>'+
    '<small>本页为非官方练习工具，练习结果不代表道馆购买资格。名称、属性与图片来自<a href="https://dex.pokemon.cn/play/pokedex" target="_blank" rel="noreferrer">宝可梦官方图鉴</a>。<br>© Pokémon. © Nintendo / Creatures Inc. / GAME FREAK inc.</small>');
   action('知道了');
 };
 $('mistakes').onclick=()=>{
   const ids=mistakes().sort((a,b)=>state.errors[b]-state.errors[a]||a-b);
   openModal('错题本'+(ids.length?' · '+ids.length:''));
+  if(state.base!=='all'){
+    const scope=document.createElement('p');
+    scope.textContent='当前范围为'+scopeName(state.base)+'，切到「全部」可查看所有错题。';
+    $('modalBody').appendChild(scope);
+  }
   if(!ids.length){
-    $('modalBody').innerHTML='<div class="blank">'+symbol('ball')+'<h3>还没有错题</h3><p>答错或查看答案的宝可梦会收在这里。</p></div>';
+    $('modalBody').insertAdjacentHTML('beforeend','<div class="blank">'+symbol('ball')+'<h3>当前范围没有错题</h3><p>答错或查看答案的宝可梦会收在这里。</p></div>');
     action('继续练习');
     return;
   }

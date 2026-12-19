@@ -30,6 +30,8 @@ main{padding-block:clamp(32px,calc(13vh - 56px),88px) 25px}
 #modes button[aria-pressed=true]{background:var(--ink);color:white}
 #modes span{font-size:14px;opacity:.67;font-weight:650}
 #modes button[aria-pressed=true] span{color:var(--sun);opacity:1}
+#custom svg{width:18px;height:18px}
+#mobileScope{display:none}
 #reviewBar{gap:20px}
 .back{transform:rotate(180deg)}
 .stats{gap:22px;font-size:16px;font-weight:650}
@@ -110,6 +112,27 @@ body:has(dialog[open]){overflow:hidden}
 #modalBody h3:first-child{margin-top:0}
 #modalBody small{display:block;color:var(--sub);margin-top:18px}
 #modalBody a{color:#22659b}
+dialog:has(#genGrid){width:min(calc(100% - 26px),496px);max-height:min(94dvh,740px)}
+.pickerTools{display:flex;align-items:center;gap:4px;margin-bottom:13px;font-size:14px}
+.pickerTools strong{margin-right:auto;font-weight:550;color:var(--sub)}
+.pickerTools button{padding:5px 11px;border-radius:9px;background:#f2f1eb}
+.pickerTools button:active{background:var(--sun)}
+#genGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+#genGrid label{position:relative;display:grid;justify-items:center;padding:9px 0 8px;cursor:pointer;isolation:isolate;line-height:1.4}
+#genGrid input{position:absolute;inset:0;margin:0;height:100%;border:2px solid #d9dce2;background:white;border-radius:15px;cursor:pointer}
+#genGrid input:checked{border-color:var(--ink);background:#fff3bd}
+#genGrid input:focus-visible{outline:3px solid #2873bf;outline-offset:1px}
+#genGrid label>*:not(input){pointer-events:none;position:relative}
+#genGrid .tick{position:absolute;top:8px;right:8px;width:19px;height:19px;border:1.6px solid #c2c7cf;border-radius:50%;background:white;display:grid;place-items:center}
+#genGrid .tick svg{display:none;width:14px;height:14px;fill:none;stroke:var(--ink);stroke-linejoin:round;stroke-linecap:round}
+#genGrid input:checked+.tick{border-color:var(--ink);background:var(--sun)}
+#genGrid input:checked+.tick svg{display:block}
+#genGrid img{height:clamp(49px,8.4dvh,73px);width:70%;object-fit:contain}
+#genGrid b{font-size:16px}
+.genSize{font-size:13px;color:var(--sub);font-weight:600}
+.pickerSummary{text-align:center;font-size:15px;font-weight:650;margin-top:17px}
+dialog:has(#genGrid) #modalActions{padding-top:4px}
+#modalActions button:disabled{cursor:not-allowed;box-shadow:none;transform:none;background:#eae8e1}
 .mistake{gap:14px;border-bottom:1px dashed #ddd8cf;padding:9px 0}
 .mistake img{width:64px;height:64px;background:#e5f7f9;border-radius:14px}
 .mistake .meta{font-size:13px;color:var(--sub)}
@@ -125,6 +148,10 @@ dialog.zoom{width:min(90vw,670px);background:linear-gradient(#ace3ff,#e1f9dc)}
  .links button:hover,#reset:hover,.sub:hover{color:#131825;text-decoration:underline;text-underline-offset:5px}
 }
 button.primary:active,button.cap:active,button.round:active,#enlarge:active{box-shadow:0 0 var(--ink);transform:translateY(3px)}
+@media(max-width:1100px){
+ #modes #selectedGens{display:none}
+ #mobileScope{display:block;color:var(--ink);font-weight:650}
+}
 @media(max-width:1000px){
  .container{width:92%}
  .panel{padding:34px 35px}
@@ -150,6 +177,8 @@ button.primary:active,button.cap:active,button.round:active,#enlarge:active{box-
  #modes{padding:3px;gap:0}
  #modes button{padding-inline:12px;height:32px;gap:4px;font-size:14px}
  #modes span{display:none}
+ #mobileScope{font-weight:600;font-size:13px}
+ .under:has(#mobileScope:not([hidden])){justify-content:space-between}
  .stats{font-size:14px;gap:10px}
  .stats span{gap:4px}
  .stats svg{width:22px;height:23px}
@@ -201,6 +230,15 @@ button.primary:active,button.cap:active,button.round:active,#enlarge:active{box-
  #mistakes svg{width:16px}
  #modes button{height:29px;padding-inline:9px;font-size:13px}
  #modes{padding:2px;border-width:1.6px}
+ #custom svg{width:15px;height:15px}
+ #genGrid{gap:8px}
+ #genGrid label{padding:14px 0 7px}
+ #genGrid .tick{width:16px;height:16px;top:5px;right:5px}
+ #genGrid .tick svg{width:12px;height:12px}
+ #genGrid b{font-size:14px}
+ #genGrid img{height:clamp(44px,7.6dvh,66px)}
+ .pickerTools button{padding-inline:9px}
+ .pickerSummary{font-size:14px}
  .stats{gap:7px;font-size:13px}
  .stats span{gap:3px}
  .stats svg{width:19px}
@@ -234,6 +272,11 @@ button.primary:active,button.cap:active,button.round:active,#enlarge:active{box-
  h1{flex-shrink:0}
  h1{font-size:16px}
  #modes button{padding-inline:5px;font-size:12px}
+ #custom svg{display:none}
+ #mobileScope{font-size:11px}
+ #genGrid{gap:6px}
+ #genGrid b{font-size:13px}
+ .pickerTools button{padding-inline:7px;font-size:13px}
  h1 svg{width:33px}
  #reviewBar b{font-size:12px}
  .stats b{font-size:14px}
@@ -243,6 +286,11 @@ button.primary:active,button.cap:active,button.round:active,#enlarge:active{box-
  .detail{gap:3px;font-size:14px}
 }
 @media(max-width:800px) and (max-height:745px){
+ dialog:has(#genGrid) .modalHead{padding-block:12px 4px}
+ dialog:has(#genGrid) #modalActions{padding-bottom:18px}
+ .pickerTools{margin-bottom:8px}
+ .pickerSummary{margin-top:10px}
+ #genGrid label{padding:10px 0 5px}
  main{padding-top:12px}
  .scene{max-height:32svh;min-height:176px}
  .panel{padding-block:15px 10px}

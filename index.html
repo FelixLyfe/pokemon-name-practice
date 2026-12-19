@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fff9e9">
 <meta name="color-scheme" content="light">
-<meta name="description" content="前两世代 251 种宝可梦看图认名练习。随机不重复，可分世代练习，也可以集中复习错题。">
+<meta name="description" content="全国图鉴九个世代共 1,025 种宝可梦看图认名练习。随机不重复，可自选任意世代组合，也可以集中复习错题。">
 <title>宝可梦训练室 · 道馆认名练习</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' stroke='%2321293e' stroke-width='3' fill='white'/%3E%3Cpath fill='%23ff574c' stroke='%2321293e' stroke-width='3' d='M2 20a18 18 0 0 1 36 0Z'/%3E%3Ccircle cx='20' cy='20' r='6' fill='white' stroke='%2321293e' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=2">
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -46,9 +46,11 @@
 <main class="container">
  <div class="bar">
   <div id="modes" aria-label="选择出题范围" role="group">
-   <button data-mode="all" aria-pressed="true">全部<span>251</span></button>
-   <button data-mode="1" aria-pressed="false">第一世代<span>151</span></button>
-   <button data-mode="2" aria-pressed="false">第二世代<span>100</span></button>
+   <button data-mode="all" aria-pressed="true">全部<span>1025</span></button>
+   <button data-mode="12" aria-pressed="false">前两代<span>251</span></button>
+   <button id="custom" aria-haspopup="dialog" aria-controls="modal" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m6 0h8M3 17h9m6 0h3"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>自定义<span id="selectedGens" hidden></span>
+   </button>
   </div>
   <div id="reviewBar" hidden><button class="cap" id="leaveReview"><svg class="back"><use href="#go"/></svg>退出复习</button><b>错题复习</b></div>
   <div class="stats">
@@ -110,7 +112,7 @@
   <div class="panel">
    <div class="contents">
     <div class="progress">
-     <div class="counter">第 <strong id="num">1</strong><span class="slash">/</span><span id="total">251</span> 题</div>
+     <div class="counter">第 <strong id="num">1</strong><span class="slash">/</span><span id="total">1025</span> 题</div>
      <div class="track" role="progressbar" aria-label="本轮已答题数" aria-valuemin="0"><div id="fill"><svg><use href="#ball"/></svg></div></div>
     </div>
     <form id="quiz" autocomplete="off">
@@ -142,17 +144,28 @@
  </section>
  <div class="under">
   <div class="shortcut">按 <kbd>Enter ↵</kbd> 提交答案或进入下一题</div>
+  <span id="mobileScope" hidden></span>
   <span id="storageWarning" hidden>当前浏览器仅能在本次打开期间保存记录</span>
   <button id="reset"><svg><use href="#restart-icon"/></svg>重新开始</button>
  </div>
 </main>
+<template id="scopePicker">
+ <div class="pickerTools">
+  <strong>可多选</strong>
+  <button data-preset="all">全选</button>
+  <button data-preset="12">前两代</button>
+  <button data-preset="">清空</button>
+ </div>
+ <div id="genGrid" role="group" aria-label="勾选练习世代"></div>
+ <div class="pickerSummary" aria-live="polite"></div>
+</template>
 <dialog id="modal" aria-labelledby="modalTitle">
  <div class="modalHead"><h2 id="modalTitle"></h2><button id="closeModal" class="round" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
  <div id="modalBody"></div>
  <div id="modalActions"></div>
 </dialog>
 <div id="status" class="sr" aria-live="polite" aria-atomic="true"></div>
-<script src="./dex.js"></script>
-<script src="./quiz.js"></script>
+<script src="./dex.js?v=2"></script>
+<script src="./quiz.js?v=2"></script>
 </body>
 </html>
