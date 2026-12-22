@@ -312,3 +312,38 @@ button.primary:active,button.cap:active,button.round:active,#enlarge:active{box-
  .under{margin-top:14px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#gachaLink{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;font-weight:700;color:var(--ink);background:var(--sun)}
+#gachaLink svg{height:23px;width:23px}
+#gachaLink:hover{background:#ffe980}
+#gachaLink:active{transform:translateY(2px);box-shadow:none}
+.top:has(#gachaLink) h1{white-space:nowrap}
+@media(max-width:600px){
+ .top:has(#gachaLink) nav{gap:6px}
+ #gachaLink{padding-inline:9px;gap:4px;font-size:13px}
+ #gachaLink svg{width:19px;height:19px}
+}
+@media(max-width:560px){
+ #gachaLink svg,.top:has(#gachaLink) #mistakes svg{display:none}
+ #gachaLink,.top:has(#gachaLink) #mistakes{padding-inline:7px}
+ .top:has(#gachaLink) h1{font-size:17px;gap:2px}
+ .top:has(#gachaLink) h1 svg{width:34px}
+ .top:has(#gachaLink) nav{gap:5px}
+ .top:has(#gachaLink) #missCount{padding-inline:4px;font-size:11px}
+}
+@media(max-width:419px){
+ .top:has(#gachaLink) .cap#mistakes{font-size:0;gap:2px;padding-inline:5px}
+ .top:has(#gachaLink) .cap#mistakes svg{display:block;width:18px}
+}
+@media(max-width:385px){
+ .top:has(#gachaLink) h1{font-size:15.5px}
+ .top:has(#gachaLink) h1 svg{width:30px}
+ .top:has(#gachaLink) nav{gap:4px}
+ .top:has(#gachaLink) .round,#gachaLink,.top:has(#gachaLink) #mistakes{height:31px}
+ .top:has(#gachaLink) .round{width:31px}
+ #gachaLink{font-size:12px;padding-inline:6px}
+}
+@media(max-width:359px){
+ .top:has(#gachaLink) h1 svg{display:none}
+ .top:has(#gachaLink) nav{gap:3px}
+}

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff9e9">
+<meta name="color-scheme" content="light">
+<meta name="description" content="转动扭蛋机，从全国图鉴九个世代的 1,025 种宝可梦里随机遇见一只。">
+<title>宝可梦扭蛋机 · 宝可梦训练室</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' stroke='%2321293e' stroke-width='3' fill='white'/%3E%3Cpath fill='%23ff574c' stroke='%2321293e' stroke-width='3' d='M2 20a18 18 0 0 1 36 0Z'/%3E%3Ccircle cx='20' cy='20' r='6' fill='white' stroke='%2321293e' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css?v=3">
+<link rel="stylesheet" href="./gacha.css?v=1">
+</head>
+<body class="gacha">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs>
+  <symbol id="ball" viewBox="0 0 48 48"><g transform="rotate(-24 24 24)" stroke="#1d2639" stroke-width="3.5"><circle cx="24" cy="24" r="20.5" fill="#fff"/>
+    <path d="M3.5 24a20.5 20.5 0 1 1 41 0Z" fill="#ff584c"/>
+    <path d="M6.5 30q17 19 35-1.6A18.5 18.5 0 0 1 6.5 30" fill="#dae3f3" stroke="none"/>
+    <path d="M11 17q2-4 7-6" fill="none" stroke-width="3" stroke-linecap="round" stroke="#ffbbb1"/>
+    <circle cx="24" cy="24" r="7.4" fill="#fff"/><circle cx="24" cy="24" r="3" fill="#e2e7ed" stroke="none"/></g></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9ZM15.6 8.7q3.1 3.3 0 6.6M18.6 5.9q5.5 6.1 0 12.2"/></symbol>
+  <symbol id="mute" viewBox="0 0 24 24"><path d="M2 9v6h4l5 4V5L6 9ZM16 10l5 5M21 10l-5 5"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path d="M3.5 12h17m-7-7 7 7-7 7" stroke-width="2.6"/></symbol>
+  <symbol id="restart-icon" viewBox="0 0 24 24"><path d="M3 5v6h6M3.6 10a8.4 8.4 0 1 1 .7 6"/></symbol>
+  <symbol viewBox="0 0 38 46" id="spark"><path fill="#ffdf4d" stroke="#263049" stroke-width="2.5" stroke-linejoin="round" d="M19 2C16 17 14 19 2 23c12 3 15 8 17 21 3-14 6-18 17-21C24 20 22 16 19 2Z"/></symbol>
+ </defs>
+</svg>
+<header><div class="container top">
+ <h1><svg viewBox="0 0 67 49" width="64" height="49" aria-hidden="true"><path d="M4 15h13M0 24h12M8 33h8" stroke="#20283a" stroke-width="3.6" stroke-linecap="round"/><use href="#ball" x="14" y="1" width="47" height="47"/><use href="#spark" x="51" y="0" width="16" height="19"/></svg>宝可梦训练室</h1>
+ <nav aria-label="扭蛋工具">
+  <a class="cap" id="backLink" href="../"><svg class="back" viewBox="0 0 24 24" aria-hidden="true"><use href="#go"/></svg>返回练习</a>
+  <button class="cap round" id="audio" aria-label="开启音效" aria-pressed="false"><svg><use href="#mute"/></svg></button>
+ </nav>
+</div></header>
+<main class="container stage" id="stage">
+ <div class="toy">
+  <svg class="machine" viewBox="0 0 600 640" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="glass" x2=".15" y2="1">
+   <stop stop-color="#f1feff"/><stop offset=".48" stop-color="#c8f2ff"/><stop offset="1" stop-color="#72cbe9"/>
+  </linearGradient>
+  <linearGradient id="plastic" x2="0" y2="1"><stop stop-color="#ff7661"/><stop offset=".5" stop-color="#ff5344"/><stop offset="1" stop-color="#ee3f39"/></linearGradient>
+  <pattern id="dotPrint" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><circle fill="#edaa39" cx="4" cy="4" r="1.35"/></pattern>
+  <path id="tank" d="M196 103C87 167 84 295 166 379H434C516 295 513 167 404 103Z"/>
+  <clipPath id="bottle"><use href="#tank"/></clipPath>
+  <path id="burst" d="M300 326 273 68q26-3 54 0Z"/>
+  <path id="five" d="m0-18 5.5 11.5L18-5l-9 9 2.5 13L0 10.5-11.5 17-9 4l-9-9 12.5-1.5Z"/>
+  <g id="capsule" stroke="#232c40" stroke-width="3.7" stroke-linejoin="round">
+   <circle r="40" fill="#fcfeff"/>
+   <path fill="#bfd7ec" stroke="none" d="M-37 5C-31 49 29 50 38 4L24 7C18 36-20 38-37 5Z"/>
+   <path d="M-40-1a40 40 0 0 1 80 0C21 10-20 10-40-1Z" fill="currentColor"/>
+   <path d="M-39-5C-29-40 7-50 30-26Q-12-37-39-5Z" fill="white" opacity=".3" stroke="none"/>
+   <path d="M17-34Q33-13 20 6L37 1C41-16 27-30 17-34Z" fill="#402557" stroke="none" opacity=".14"/>
+   <path d="M-40-2C-23 7 19 7 40-2L39 5C21 15-21 15-39 5Z" stroke-width="2.9" fill="currentColor"/>
+   <path d="M-25-13q4-9 14-12" stroke="white" stroke-linecap="round" stroke-width="6.2" fill="none" opacity=".91"/>
+   <circle cx="0" cy="-27" r="3" fill="white" opacity=".9" stroke="none"/>
+   <path d="M-26 14q3 6 10 8" fill="none" stroke-linecap="round" stroke="white" stroke-width="4"/>
+  </g>
+  <g id="bolt" fill="#ffe3a2" stroke="#20283b" stroke-width="2.4"><circle r="6"/><path d="M-2.2 2.2 2.2-2.2"/></g>
+  <g id="rayGroup" fill="#fff1ad">
+   <use href="#burst"/><use href="#burst" transform="rotate(24 300 326)"/><use href="#burst" transform="rotate(48 300 326)"/><use href="#burst" transform="rotate(72 300 326)"/><use href="#burst" transform="rotate(96 300 326)"/>
+  </g>
+  <clipPath id="hatch"><path d="M323 512v-54c0-48 94-48 94 0v54Z"/></clipPath>
+  <clipPath id="upper"><path d="M-45-45H45V2Q0 20-45 2Z"/></clipPath>
+  <clipPath id="lower"><path d="M-45 2Q0 20 45 2V45H-45Z"/></clipPath>
+ </defs>
+ <circle cx="300" cy="326" r="260" fill="#ffe48b"/>
+ <use href="#rayGroup"/><use href="#rayGroup" transform="rotate(120 300 326)"/><use href="#rayGroup" transform="rotate(240 300 326)"/>
+ <circle cx="300" cy="326" r="259" fill="url(#dotPrint)" opacity=".31"/>
+ <g fill="none" stroke="#20283b" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m106 161-29-14m42-5-17-28M495 139l23-30m-8 46 38-15" stroke-width="7"/>
+  <use href="#spark" width="47" height="57" x="38" y="214"/>
+  <use href="#spark" width="23" height="32" x="84" y="266"/>
+  <use href="#spark" width="51" height="62" x="493" y="348"/>
+  <use href="#spark" width="25" height="32" x="546" y="314"/>
+  <use href="#five" transform="translate(495 481) rotate(13) scale(.91)" fill="#fffcf0"/>
+  <use href="#five" transform="translate(108 392) rotate(-15) scale(.85)" fill="#fff6ed"/>
+  <use href="#five" transform="translate(430 65) rotate(12) scale(.69)" fill="#ffce35"/>
+  <circle cx="546" cy="228" r="8" fill="#ff8574" stroke-width="3.6"/>
+  <circle cx="65" cy="347" r="6" fill="#6ce1cd" stroke-width="3.5"/>
+  <path d="m118 461-34 7m30 15-20 12" stroke="#e66741" stroke-width="8"/>
+  <ellipse cx="300" cy="586" rx="209" ry="22" fill="#dbaa52" stroke="none" opacity=".35"/>
+  <g id="cabinet">
+   <rect x="153" y="543" width="65" height="50" rx="13" fill="#35405c"/>
+   <rect x="382" y="543" width="65" height="50" rx="13" fill="#35405c"/>
+   <use href="#tank" fill="url(#glass)"/>
+   <g clip-path="url(#bottle)">
+    <path d="M114 263Q175 110 297 119T483 253V80H114Z" fill="#82d7ef" stroke="none"/>
+    <g id="pile"></g>
+    <path d="M128 181C113 305 206 360 292 364Q451 359 469 187L495 276 467 375H133Z" fill="#2a4880" opacity=".17" stroke="none"/>
+    <path d="M170 153Q124 208 139 274" stroke="white" stroke-width="14" opacity=".86"/>
+    <path d="M149 301l6 13M182 140l10-8" stroke="white" stroke-width="10" opacity=".86"/>
+    <path d="M439 155Q483 214 462 285" stroke="white" stroke-width="8" opacity=".74"/>
+    <path d="M208 123q-48 46-54 125c25-58 51-83 115-125Z" fill="white" stroke="none" opacity=".33"/>
+   </g>
+   <use href="#tank" stroke-width="6"/>
+   <path d="M268 69V44a10 10 0 0 1 10-10h44a10 10 0 0 1 10 10v25" fill="#ffc639"/>
+   <path d="M276 42h32" stroke="#fff2a5" stroke-width="5"/>
+   <path d="M158 112q4-58 142-58t142 58Z" fill="url(#plastic)" stroke-width="6"/>
+   <path d="M178 92Q201 69 267 65" stroke="#ffb5a4" stroke-width="7"/>
+   <path d="M366 65q48 18 48 41h22q-8-26-70-41" fill="#ce373b" stroke="none"/>
+   <rect x="149" y="99" width="302" height="26" rx="12" fill="#ff5f4e" stroke-width="5.6"/>
+   <path d="M157 114h281" stroke="#c83837" stroke-width="8"/>
+   <path d="M160 107h44m9 0h7" stroke="#ffb6a0" stroke-width="4"/>
+   <path d="M222 72Q300 55 378 72l-4 41q-74 13-148 0Z" fill="#24304a" stroke-width="4"/>
+   <text x="300" y="103" font-size="33" font-weight="1000" font-style="italic" font-family="Avenir Next,Arial Black,Arial,sans-serif" letter-spacing="1" text-anchor="middle" stroke="#fff7d8" stroke-width="1" fill="#fff7d8">GACHA</text>
+   <use href="#five" transform="translate(205 91) rotate(-13) scale(.62)" fill="#ffe049" stroke-width="5"/>
+   <use href="#five" transform="translate(395 91) rotate(13) scale(.62)" fill="#ffe049" stroke-width="5"/>
+   <path d="M153 372L128 550H472L447 372Z" fill="url(#plastic)" stroke-width="6"/>
+   <path d="M431 386 452 540H136l.5-10H432l-18-133H154l2-11Z" stroke="none" fill="#c72f40" opacity=".7"/>
+   <path d="M161 402l-10 80m-2 12-1 10" stroke="#ffad96" stroke-width="8"/>
+   <rect x="137" y="355" width="326" height="35" rx="14" fill="#ffcb3e" stroke-width="5.7"/>
+   <path d="M143 376q3 7 14 7h286q10 0 13-7" stroke="#ef9231" stroke-width="6"/>
+   <path d="M155 364h81m13 0h8" stroke="#fff3a4" stroke-width="6"/>
+   <use href="#bolt" x="166" y="372"/><use href="#bolt" x="434" y="372"/>
+   <path d="m282 366 6 12 6-12m0 0 6 12 6-12m0 0 6 12 6-12" stroke-width="3.6"/>
+   <rect x="112" y="538" width="376" height="41" rx="16" fill="#ff6350" stroke-width="6"/>
+   <path d="M121 561q3 9 14 9h330q11 0 14-9" stroke="#c32f3a" stroke-width="10"/>
+   <path d="M129 548h85m13 0h11" stroke="#ffbaa4" stroke-width="6"/>
+   <g id="dial">
+    <circle cx="227" cy="469" r="57" fill="#c33339" stroke="none"/>
+    <circle cx="227" cy="463" r="57" fill="#fee09a" stroke-width="5.6"/>
+    <circle cx="227" cy="463" r="47" fill="#dfe6f4" stroke-width="4.8"/>
+    <circle cx="227" cy="458" r="40" fill="#fffefa" stroke="none"/>
+    <g id="handle">
+     <g transform="rotate(-26 227 463)">
+      <rect x="185" y="450" width="84" height="36" rx="11" fill="#b5bdcf" stroke-width="4.6"/>
+      <rect x="185" y="444" width="84" height="32" rx="10" fill="#fffef5" stroke-width="4.5"/>
+      <path d="M199 457h56" stroke="#c3cce0" stroke-width="6"/>
+     </g>
+    </g>
+    <path d="M172 433q15-27 44-30l-9-5m9 5-7 8" stroke="#fff6de" stroke-width="4"/>
+   </g>
+   <path d="M307 509v-53c0-70 126-70 126 0v53q0 13-14 13h-98q-14 0-14-13Z" fill="#ffdd9b" stroke-width="5"/>
+   <path d="M320 510v-54c0-51 100-51 100 0v54Z" fill="#202739"/>
+   <g clip-path="url(#hatch)">
+    <path fill="#414c64" stroke="none" d="M311 481q63-9 114 0v32H311Z"/>
+    <g id="prizeShell" opacity="0">
+     <g transform="translate(370 473) scale(.87)">
+      <g id="upperShell"><use href="#capsule" clip-path="url(#upper)"/></g>
+      <g id="lowerShell"><use href="#capsule" clip-path="url(#lower)"/></g>
+     </g>
+    </g>
+   </g>
+   <rect x="312" y="507" width="116" height="14" rx="6" fill="#ffb52f" stroke-width="4.4"/>
+   <path d="m355 444 15 10 15-10m-30 13 15 10 15-10" stroke="#fffefa" stroke-width="5.8" id="chuteMark" opacity=".82"/>
+   <g id="flash" stroke="none" fill="#fff7af" opacity="0">
+    <path d="M370 406l10 49 42-22-26 37 44 9-46 9 15 34-36-19-8 39-8-39-38 19 23-39-45-16 47-4-22-42 37 29Z"/>
+    <circle cx="370" cy="473" r="23" fill="white"/>
+   </g>
+  </g>
+ </g>
+</svg>
+
+  <button id="knobBtn" aria-label="转动旋钮，扭出一只宝可梦" title="转动旋钮"></button>
+ </div>
+ <div class="headline">
+  <h2>宝可梦<span>扭蛋机</span><svg viewBox="0 0 38 43" aria-hidden="true"><path d="M5 18 10 2l5 2-7 15ZM15 25 30 10l4 5-17 13ZM20 34l15-4 .8 5-15.5 1Z" fill="#ffcd28" stroke="#20283a" stroke-width="1.7" stroke-linejoin="round"/></svg></h2>
+  <p>九个世代，<b>1,025</b> 种宝可梦。这次会遇见谁？</p>
+ </div>
+ <div class="controls">
+  <button class="primary" id="draw"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M24 5v7h-7M23 10a10 10 0 1 0 1 8" stroke-width="2.8"/><path d="m11 14 3-3 3 3-3 3Z" fill="currentColor" stroke="none"/></svg><span id="drawText">扭一次</span></button>
+  <div class="recent">
+   <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v5h5M3.5 9a9 9 0 1 1 .4 7M12 7v5l3.5 2"/></svg>最近扭出</h3>
+   <div class="shelf">
+    <div class="slots" aria-hidden="true"><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span></div>
+    <ol id="historyList" aria-label="最近六次扭蛋记录"></ol>
+   </div>
+  </div>
+ </div>
+ <span class="sr" role="status" id="live"></span>
+</main>
+<dialog id="result" aria-labelledby="resultName" aria-describedby="resultMeta">
+ <div class="reveal">
+  <div class="sunburst"></div>
+  <svg class="twinkle starA" aria-hidden="true"><use href="#spark"/></svg>
+  <svg class="twinkle starB" aria-hidden="true"><use href="#spark"/></svg>
+  <svg class="twinkle starC" aria-hidden="true"><use href="#spark"/></svg>
+  <div class="art"><img id="resultImage" alt="" draggable="false"></div>
+  <button id="retry" class="cap" hidden>重新加载图片</button>
+  <span id="resultNumber"></span>
+  <button id="dismiss" class="round" aria-label="关闭"><svg viewBox="0 0 24 24"><use href="#close"/></svg></button>
+ </div>
+ <div class="info">
+  <h2 id="resultName"></h2>
+  <div id="resultMeta" class="detail"></div>
+  <button id="again" class="primary" autofocus><svg viewBox="0 0 24 24"><use href="#restart-icon"/></svg>再扭一次</button>
+ </div>
+</dialog>
+<script src="../dex.js?v=2"></script>
+<script src="./gacha.js?v=1"></script>
+</body>
+</html>
