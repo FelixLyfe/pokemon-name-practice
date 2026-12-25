@@ -4,109 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#7bdbff">
-<meta name="description" content="交换相邻团子，三个连成一排就能消除。挑战五关限时三消，试试四连、彩虹与连锁爆发。">
-<title>团子消消乐 · 限时闯关</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 13Q9 14 9 3Q17 1 20 7Q26 1 32 3Q31 13 20 13M5 25Q5 11 20 12T35 25Q37 37 20 37T5 25' fill='%23a4ee69' stroke='%23214949' stroke-width='2'/%3E%3Cpath stroke='%23214949' stroke-width='3' d='M14 21v5m12-5v5'/%3E%3C/svg%3E">
-<link href="./game.css?v=1" rel="stylesheet">
+<meta name="description" content="交换相邻宝可梦，三个相同图标连成一排就能消除。挑战五关限时三消，试试四连、彩虹与连锁爆发。">
+<title>宝可梦消消乐 · 限时闯关</title>
+<link rel="icon" href="./icons/0025.png" type="image/png">
+<link href="./game.css?v=2" rel="stylesheet">
 </head>
 <body>
-<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
-<defs>
- <!-- Original orchard sprites. Shared highlights are kept separate from the silhouettes. -->
- <linearGradient id="blue" x1=".35" x2=".55" y2="1"><stop stop-color="#99f7ff"/><stop offset=".46" stop-color="#57caff"/><stop offset="1" stop-color="#3686f3"/></linearGradient>
- <linearGradient id="sunset" x1=".25" x2=".5" y2="1"><stop stop-color="#ffe288"/><stop offset=".45" stop-color="#ffa040"/><stop offset="1" stop-color="#f86a24"/></linearGradient>
- <linearGradient id="lime" x1=".3" x2=".55" y2="1"><stop stop-color="#dcff9c"/><stop offset=".48" stop-color="#94ec57"/><stop offset="1" stop-color="#44c55b"/></linearGradient>
- <linearGradient id="pink" x1=".3" x2=".55" y2="1"><stop stop-color="#ffdeeb"/><stop offset=".48" stop-color="#ffabcf"/><stop offset="1" stop-color="#ff77ae"/></linearGradient>
- <linearGradient id="violet" x1=".3" x2=".55" y2="1"><stop stop-color="#e4c3ff"/><stop offset=".5" stop-color="#b68bff"/><stop offset="1" stop-color="#8154df"/></linearGradient>
- <linearGradient id="honey" x1=".4" x2=".5" y2="1"><stop stop-color="#fff7a7"/><stop offset=".42" stop-color="#ffe94f"/><stop offset="1" stop-color="#ffb51b"/></linearGradient>
- <linearGradient id="ruby" x1=".3" x2=".55" y2="1"><stop stop-color="#ff9785"/><stop offset=".5" stop-color="#ff5161"/><stop offset="1" stop-color="#ec2455"/></linearGradient>
- <g id="eyes" fill="#292240" stroke="none">
-  <ellipse rx="4.6" ry="6.5" cx="-13"/><ellipse rx="4.6" ry="6.5" cx="13"/>
-  <g fill="#fff"><circle cx="-14.2" cy="-2.5" r="1.9"/><circle cx="11.8" cy="-2.5" r="1.9"/></g>
- </g>
- <g id="blush" stroke="none" fill="#ff806f" opacity=".88">
-  <ellipse cx="-22" cy="6" rx="6.2" ry="3.8"/><ellipse cx="22" cy="6" rx="6.2" ry="3.8"/>
- </g>
- <path id="gloss" d="M0 0Q2-5 9-7m7-2h.5" fill="none" stroke="white" stroke-width="4.8" stroke-linecap="round" opacity=".78"/>
- <symbol id="friend0" viewBox="0 0 100 100">
-  <g stroke="#214874" stroke-width="3.7" stroke-linejoin="round">
-   <path fill="url(#blue)" d="M18 52Q20 31 42 25Q33 17 36 10Q39 4 53 19Q66 5 69 13Q71 20 61 26Q78 30 83 49Q99 60 93 73Q90 80 80 77Q69 92 50 92Q26 92 19 78Q5 82 5 69Q5 61 18 52Z"/>
-   <path d="M13 75q6 0 10-10 7 21 29 19 23-1 25-21 3 9 13 10-4 5-10 1Q70 90 50 90 28 91 20 76Z" fill="#3079e0" stroke="none"/>
-   <path d="M23 61q1-20 13-21 7-1 14 5 10-8 18-4 10 4 9 24 1 19-26 21-27 0-28-25" fill="#effeff" stroke="none"/>
-   <use href="#eyes" transform="translate(50 57)"/><use href="#blush" transform="translate(50 58) scale(.91)"/>
-   <path d="M43 63Q50 57 57 63Q55 69 50 69Q45 69 43 63Z" stroke="#8c491b" stroke-width="2.7" fill="#ffbf24"/>
-   <use href="#gloss" transform="translate(26 41) scale(.78)"/>
-  </g>
- </symbol>
- <symbol id="friend1" viewBox="0 0 100 100">
-  <g stroke="#773a25" stroke-width="3.8" stroke-linejoin="round">
-   <path d="M14 43Q9 18 15 13Q21 9 35 23Q51 19 65 23Q82 10 87 14Q92 19 86 42Q94 53 91 66Q90 88 50 89Q11 88 9 65Q7 55 14 43Z" fill="url(#sunset)"/>
-   <path d="M20 35 18 20 31 28ZM80 35 82 20 69 28Z" fill="#ff8860" stroke="none"/>
-   <path fill="#d85720" stroke="none" d="M36 25q3 17 7-1l-7 1Zm10-2q4 27 9 0Zm12 1q2 17 7 1ZM11 53q25 5 0 8Zm2 14q20-4 3 7ZM89 53q-25 5 0 8Zm-2 14q-20-4-3 7Z"/>
-   <path fill="#fff0c6" stroke="none" d="M20 68C20 56 41 55 50 61Q75 51 80 68Q77 86 50 86Q23 86 20 68Z"/>
-   <use href="#eyes" transform="translate(50 53) scale(1.16 1)"/>
-   <use href="#blush" transform="translate(50 56) scale(1.1)"/>
-   <path d="M42 65q4 6 8-2 4 8 8 2" fill="none" stroke="#45263a" stroke-linecap="round" stroke-width="2.9"/>
-   <path d="M46 60Q50 58 54 60L50 64Z" fill="#492539" stroke="none"/>
-   <use href="#gloss" transform="translate(21 41) rotate(-10) scale(.73)"/>
-  </g>
- </symbol>
- <symbol id="friend2" viewBox="0 0 100 100">
-  <g stroke="#205a42" stroke-width="3.8" stroke-linejoin="round">
-   <path d="M50 33Q40 34 33 30Q22 25 23 10Q44 7 50 21Q56 4 79 7Q78 31 50 33Z" fill="#48c965"/>
-   <path d="m30 16 19 13 19-15" fill="none" stroke="#268f53" stroke-width="3" stroke-linecap="round"/>
-   <path d="M11 64Q11 29 35 28Q50 26 68 29Q88 31 89 64Q92 90 65 91H34Q8 90 11 64Z" fill="url(#lime)"/>
-   <path d="M14 68Q19 82 38 82H63Q82 82 86 66Q88 89 63 89H36Q14 89 14 68Z" fill="#39b866" stroke="none"/>
-   <use href="#gloss" transform="translate(23 46) rotate(-8)"/>
-   <use href="#eyes" transform="translate(50 59) scale(1.17 .96)"/>
-   <use href="#blush" transform="translate(50 59) scale(1.09)"/>
-   <path d="M44 64Q50 72 56 64" fill="none" stroke-width="3.6" stroke-linecap="round"/>
-   <ellipse rx="23" ry="3.8" cx="50" cy="77" fill="#dcff99" opacity=".66" stroke="none"/>
-  </g>
- </symbol>
- <symbol id="friend3" viewBox="0 0 100 100">
-  <g stroke="#89375c" stroke-width="3.6" stroke-linejoin="round">
-   <path d="M25 37C3 6 29-10 41 26L43 31Q50 30 57 31C58-3 87-3 80 22L74 37Q89 44 88 66Q87 90 50 91Q13 90 12 66Q10 45 25 37Z" fill="url(#pink)"/>
-   <g fill="#f05e97" stroke="none"><ellipse cx="30" cy="23" rx="5" ry="12" transform="rotate(-25 30 23)"/><ellipse cx="69" cy="22" rx="5" ry="12" transform="rotate(22 69 22)"/></g>
-   <path d="M15 65q7 17 34 17 31 0 36-17-1 24-35 24-35 0-35-24" fill="#f65994" opacity=".54" stroke="none"/>
-   <use href="#gloss" transform="translate(24 50) scale(.83)"/>
-   <use href="#eyes" transform="translate(50 58) scale(1.11 1.06)"/>
-   <g fill="#f7577d" stroke="none"><ellipse cx="27" cy="65" rx="6.6" ry="4.4"/><ellipse cx="73" cy="65" rx="6.6" ry="4.4"/></g>
-   <path d="M43 65q3 5 7-2 3 7 7 2" fill="none" stroke="#62204c" stroke-linecap="round" stroke-width="3"/>
-   <path d="M47 61H53L50 64Z" fill="#9c3861" stroke-width="1.5"/>
-  </g>
- </symbol>
- <symbol id="friend4" viewBox="0 0 100 100">
-  <g stroke="#463169" stroke-width="3.7" stroke-linejoin="round">
-   <path d="M24 46 5 36Q1 55 10 67Q18 65 26 75H74Q82 65 90 67Q99 55 95 36L76 46Z" fill="#946bf1"/>
-   <path d="M22 48Q11 2 37 24L42 27Q50 25 58 27Q88 3 78 48Q89 86 50 88Q11 86 22 48Z" fill="url(#violet)"/>
-   <path d="m26 39-2-15 12 9Zm48 0 2-15-12 9Z" stroke="none" fill="#f697cf"/>
-   <path d="M23 62Q29 78 50 78Q71 78 77 61Q76 86 50 86Q23 85 23 62Z" stroke="none" fill="#6840c1"/>
-   <use href="#eyes" transform="translate(50 53) scale(.98 .97)"/>
-   <use href="#blush" transform="translate(50 54) scale(.88)"/>
-   <path d="M40 61Q50 63 60 61Q58 73 50 73Q42 73 40 61Z" fill="#5e2058" stroke="#432151" stroke-width="2.1"/>
-   <path d="M46 71Q50 65 54 71Q50 74 46 71" fill="#ff80a1" stroke="none"/>
-   <path d="M42 62l5 1-3 5Zm16 0-5 1 3 5Z" fill="#fff" stroke="none"/>
-   <use href="#gloss" transform="translate(32 42) scale(.8)"/>
-  </g>
- </symbol>
- <symbol id="friend5" viewBox="0 0 100 100">
-  <path d="M40 16Q49-2 60 16L70 32 87 36Q102 40 90 55L77 67 78 82Q77 98 59 88L50 83 36 90Q20 97 22 78L23 66 10 54Q-3 40 15 35L31 32Z" stroke="#835120" stroke-width="3.7" fill="url(#honey)" stroke-linejoin="round"/>
-  <path d="M26 76Q32 82 50 74Q71 83 76 75L76 82Q75 94 50 80Q22 95 25 81Z" stroke="none" fill="#ffad24"/>
-  <use href="#gloss" transform="translate(39 30) rotate(-25) scale(.85)"/>
-  <path d="M31 52q6-11 13 0m12 0q6-11 13 0" fill="none" stroke="#48283b" stroke-width="4.4" stroke-linecap="round"/>
-  <use href="#blush" transform="translate(50 54) scale(.9)"/>
-  <path d="M43 57Q50 59 57 57Q57 68 50 68Q43 68 43 57Z" fill="#ff7679" stroke="#49283d" stroke-width="2.8" stroke-linejoin="round"/>
- </symbol>
- <symbol id="friend6" viewBox="0 0 100 100">
-  <path d="M50 19Q91 18 89 48Q85 73 62 89Q50 97 38 89Q17 75 11 48Q7 20 50 19Z" fill="url(#ruby)" stroke="#8c2848" stroke-width="3.8"/>
-  <path d="M50 17Q36 9 25 17L36 25 24 32Q39 36 45 30L50 38 56 30Q67 35 77 32L65 24 76 16Q60 9 54 16L56 6 48 6Z" stroke="#315747" fill="#73dc63" stroke-width="3.1" stroke-linejoin="round"/>
-  <use href="#eyes" transform="translate(50 51) scale(1.08 1)"/>
-  <path d="M45 59Q50 67 55 59" fill="none" stroke-linecap="round" stroke="#662338" stroke-width="3.7"/>
-  <use href="#gloss" transform="translate(17 43) scale(.66)"/>
-  <g fill="#ffeba2"><ellipse cx="27" cy="62" rx="2.3" ry="3.7"/><ellipse cx="73" cy="62" rx="2.3" ry="3.7"/><ellipse cx="39" cy="73" rx="2.3" ry="3.7"/><ellipse cx="61" cy="73" rx="2.3" ry="3.7"/><ellipse cx="50" cy="83" rx="2.3" ry="3.7"/></g>
- </symbol>
-</defs>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <image id="friend0" data-name="妙蛙种子" data-color="#49db93" href="./icons/0001.png" x="-6" y="-6" width="112" height="112"/>
+  <image id="friend1" data-name="小火龙" data-color="#ff8b33" href="./icons/0004.png" x="2" y="2" width="96" height="96"/>
+  <image id="friend2" data-name="杰尼龟" data-color="#47caff" href="./icons/0007.png" x="2" y="2" width="96" height="96"/>
+  <image id="friend3" data-name="皮卡丘" data-color="#ffdf31" href="./icons/0025.png" x="1" y="1" width="98" height="98"/>
+  <image id="friend4" data-name="耿鬼" data-color="#8c64ce" href="./icons/0094.png" x="5" y="5" width="90" height="90"/>
+  <image id="friend5" data-name="百变怪" data-color="#b59ee3" href="./icons/0132.png" x="-9" y="-9" width="118" height="118"/>
+  <image id="friend6" data-name="伊布" data-color="#d38c53" href="./icons/0133.png" x="1" y="1" width="98" height="98"/>
+  <image id="friend7" data-name="鲤鱼王" data-color="#ff5042" href="./icons/0129.png" x="1" y="1" width="98" height="98"/>
+  <image id="friend8" data-name="卡比兽" data-color="#2a838b" href="./icons/0143.png" x="5" y="5" width="90" height="90"/>
+  <image id="friend9" data-name="喵喵" data-color="#ffe3a6" href="./icons/0052.png" x="1" y="1" width="98" height="98"/>
+  <image id="friend10" data-name="可达鸭" data-color="#ffb728" href="./icons/0054.png" x="1" y="1" width="98" height="98"/>
+ </defs>
 </svg>
 
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -231,24 +148,28 @@
  </nav>
 </header>
 <main>
- <h1 aria-label="团子消消乐"><svg viewBox="0 0 374 112" aria-hidden="true">
-   <use href="#spark" x="0" y="47" width="25" height="33"/><use href="#spark" x="337" y="13" width="33" height="37"/>
-   <use href="#spark" x="348" y="57" width="17" height="20"/>
+ <h1 aria-label="宝可梦消消乐"><svg viewBox="0 0 439 112" aria-hidden="true">
+   <use href="#spark" x="0" y="47" width="25" height="33"/><use href="#spark" x="402" y="13" width="33" height="37"/>
+   <use href="#spark" x="413" y="57" width="17" height="20"/>
    <g stroke-linejoin="round" transform="translate(0 4)" stroke-width="21" stroke="#ffffff" fill="#ffffff" text-anchor="middle" font-weight="1000" font-size="64" font-family="Hiragino Sans GB,PingFang SC,Microsoft YaHei,sans-serif">
-    <text x="60" y="81" transform="rotate(-10 60 59)">团</text><text x="121" y="74" transform="rotate(-5 121 54)">子</text>
-    <text x="184" y="72" transform="rotate(-2 184 55)">消</text><text x="247" y="74" transform="rotate(6 247 55)">消</text><text x="309" y="81" transform="rotate(9 309 55)">乐</text>
+    <text x="60" y="81" transform="rotate(-10 60 59)">宝</text><text x="122" y="75" transform="rotate(-5 122 54)">可</text>
+    <text x="186" y="72" transform="rotate(-2 186 55)">梦</text><text x="250" y="72" transform="rotate(2 250 55)">消</text>
+    <text x="313" y="75" transform="rotate(5 313 54)">消</text><text x="375" y="81" transform="rotate(10 375 59)">乐</text>
    </g>
    <g stroke-linejoin="round" transform="translate(0 6)" stroke-width="16" stroke="#183967" fill="#183967" text-anchor="middle" font-weight="1000" font-size="64" font-family="Hiragino Sans GB,PingFang SC,Microsoft YaHei,sans-serif">
-    <text x="60" y="81" transform="rotate(-10 60 59)">团</text><text x="121" y="74" transform="rotate(-5 121 54)">子</text>
-    <text x="184" y="72" transform="rotate(-2 184 55)">消</text><text x="247" y="74" transform="rotate(6 247 55)">消</text><text x="309" y="81" transform="rotate(9 309 55)">乐</text>
+    <text x="60" y="81" transform="rotate(-10 60 59)">宝</text><text x="122" y="75" transform="rotate(-5 122 54)">可</text>
+    <text x="186" y="72" transform="rotate(-2 186 55)">梦</text><text x="250" y="72" transform="rotate(2 250 55)">消</text>
+    <text x="313" y="75" transform="rotate(5 313 54)">消</text><text x="375" y="81" transform="rotate(10 375 59)">乐</text>
    </g>
    <g stroke-linejoin="round" transform="translate(0 0)" stroke-width="14" stroke="#193b67" fill="#193b67" text-anchor="middle" font-weight="1000" font-size="64" font-family="Hiragino Sans GB,PingFang SC,Microsoft YaHei,sans-serif">
-    <text x="60" y="81" transform="rotate(-10 60 59)">团</text><text x="121" y="74" transform="rotate(-5 121 54)">子</text>
-    <text x="184" y="72" transform="rotate(-2 184 55)">消</text><text x="247" y="74" transform="rotate(6 247 55)">消</text><text x="309" y="81" transform="rotate(9 309 55)">乐</text>
+    <text x="60" y="81" transform="rotate(-10 60 59)">宝</text><text x="122" y="75" transform="rotate(-5 122 54)">可</text>
+    <text x="186" y="72" transform="rotate(-2 186 55)">梦</text><text x="250" y="72" transform="rotate(2 250 55)">消</text>
+    <text x="313" y="75" transform="rotate(5 313 54)">消</text><text x="375" y="81" transform="rotate(10 375 59)">乐</text>
    </g>
    <g stroke-linejoin="round" transform="translate(0 0)" stroke-width="2.1" stroke="#ffda36" fill="#ffda36" text-anchor="middle" font-weight="1000" font-size="64" font-family="Hiragino Sans GB,PingFang SC,Microsoft YaHei,sans-serif">
-    <text fill="#fffce9" stroke="#fffce9" x="60" y="81" transform="rotate(-10 60 59)">团</text><text fill="#fffce9" stroke="#fffce9" x="121" y="74" transform="rotate(-5 121 54)">子</text>
-    <text x="184" y="72" transform="rotate(-2 184 55)">消</text><text x="247" y="74" transform="rotate(6 247 55)">消</text><text x="309" y="81" transform="rotate(9 309 55)">乐</text>
+    <text fill="#fffce9" stroke="#fffce9" x="60" y="81" transform="rotate(-10 60 59)">宝</text><text fill="#fffce9" stroke="#fffce9" x="122" y="75" transform="rotate(-5 122 54)">可</text>
+    <text fill="#fffce9" stroke="#fffce9" x="186" y="72" transform="rotate(-2 186 55)">梦</text><text x="250" y="72" transform="rotate(2 250 55)">消</text>
+    <text x="313" y="75" transform="rotate(5 313 54)">消</text><text x="375" y="81" transform="rotate(10 375 59)">乐</text>
    </g>
   </svg></h1>
  <section class="panel" aria-label="关卡信息">
@@ -280,11 +201,11 @@
     </div>
     <button id="pause" class="primary"><svg><use href="#pauseIcon"/></svg>暂停游戏</button>
    </div>
-   <p id="tip"><svg><use href="#swapIcon"/></svg>交换相邻团子，连成三个就消除</p>
+   <p id="tip"><svg><use href="#swapIcon"/></svg><span id="tipText"></span></p>
   </div>
  </section>
  <section class="tray" aria-label="三消棋盘">
-  <div id="board" role="group" aria-label="七行七列。滑动或依次点击相邻团子交换位置。"></div>
+  <div id="board" role="group" aria-label="滑动或依次点击相邻宝可梦交换位置。"></div>
   <div id="effects" aria-hidden="true"></div>
   <div id="banner" hidden></div>
  </section>
@@ -296,16 +217,16 @@
 </dialog>
 <template id="rules">
  <div class="guide">
-  <p>滑动，或依次点选相邻的两个团子，交换位置。横向或纵向连成三个即可消除，无效交换会自动换回。</p>
-  <p>每个团子 <b>10 分</b>。连续掉落消除时，得分倍率逐次增加，最高 5 倍。倒计时结束前达到目标就能进入下一关。</p>
+  <p>滑动或点选相邻的两只宝可梦来交换位置。三个相同图标横向或纵向连成一线即可消除，无效交换会自动换回。</p>
+  <p>每只宝可梦 <b>10 分</b>。连续掉落消除时，得分倍率逐次增加，最高 5 倍。倒计时结束前达到目标就能进入下一关。</p>
   <div><i class="badge row"></i><span><b>四个成线</b>　再次消除时清掉整行或整列。</span></div>
   <div><i class="badge burst"></i><span><b>连成 T 或 L</b>　再次消除时清掉周围九格。</span></div>
-  <div><i class="badge rainbow"></i><span><b>五个成线</b>　与旁边的团子交换，清掉同类。</span></div>
-  <p>两个强化团子也能直接互换并一起触发。没有可用的交换时，棋盘会免费重排。</p>
+  <div><i class="badge rainbow"></i><span><b>五个成线</b>　与旁边的宝可梦交换，清掉同类。</span></div>
+  <p>两只强化宝可梦也能直接互换并一起触发。没有可用的交换时，棋盘会免费重排。</p>
  </div>
 </template>
 <p id="announce" class="sr" role="status" aria-live="polite"></p>
-<script src="./engine.js?v=1"></script>
-<script src="./game.js?v=1"></script>
+<script src="./engine.js?v=2"></script>
+<script src="./game.js?v=2"></script>
 </body>
 </html>

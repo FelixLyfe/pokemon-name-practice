@@ -2,13 +2,12 @@
 
 const $ = id => document.getElementById(id);
 const CONFIG = [
-  {name:'简单', kinds:5, seconds:100, goals:[300,480,660,840,1020], hints:5, shuffles:3},
-  {name:'标准', kinds:6, seconds:85, goals:[400,550,700,850,1000], hints:3, shuffles:2},
-  {name:'困难', kinds:7, seconds:70, goals:[450,570,690,810,930], hints:2, shuffles:1}
+  {name:'简单', kinds:7, seconds:100, goals:[300,480,660,840,1020], hints:5, shuffles:3},
+  {name:'标准', kinds:9, seconds:85, goals:[400,550,700,850,1000], hints:3, shuffles:2},
+  {name:'困难', kinds:11, seconds:70, goals:[450,570,690,810,930], hints:2, shuffles:1}
 ];
-const friends=['泡泡鸟','橘子虎','芽芽团','桃桃兔','葡萄蝠','星星糖','莓莓果'];
+const friends=Array.from(document.querySelectorAll('image[data-name]'), icon=>icon.dataset);
 const powers={row:'横向闪电',col:'纵向闪电',burst:'九格爆破',rainbow:'彩虹'};
-const palette=['#3bcaff','#ff8c25','#8be63f','#ff8fb9','#aa87ff','#ffdc1f','#ff4c67'];
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const storageKey='orchard.match3.v1';
 const prefs={diff:1,best:[0,0,0],levels:[1,1,1],sound:false};
@@ -28,15 +27,23 @@ function save(){try {localStorage.setItem(storageKey,JSON.stringify(prefs));}cat
 const game={phase:'ready',level:1,diff:1,score:0,board:[],busy:false};
 const board=$('board'), modal=$('modal');
 let session=0, selection=-1, gesture=null, bannerTimer, hintTimer, audioContext;
-const cells=Array.from({length:49},(_,i)=>{
-  const el=document.createElement('button');
-  el.className='cell';
-  el.dataset.i=i;
-  el.tabIndex=i===0?0:-1;
-  board.appendChild(el);
-  return el;
-});
-const row=i=>Math.floor(i/7), col=i=>i%7;
+let cells=[];
+function sizeBoard(count){
+  if(cells.length===count)return;
+  game.side=Math.sqrt(count);
+  board.style.setProperty('--side-count',game.side);
+  board.setAttribute('aria-label',game.side+' 行 '+game.side+' 列。滑动或依次点击相邻宝可梦交换位置。');
+  cells=Array.from({length:count},(_,i)=>{
+    const el=document.createElement('button');
+    el.className='cell';
+    el.classList.toggle('tinted',(row(i)+col(i))%2===1);
+    el.dataset.i=i;
+    el.tabIndex=i===0?0:-1;
+    return el;
+  });
+  board.replaceChildren(...cells);
+}
+const row=i=>Math.floor(i/game.side), col=i=>i%game.side;
 const adjacent=(a,b)=>Math.abs(row(a)-row(b))+Math.abs(col(a)-col(b))===1;
 const isPlaying=()=>game.phase==='playing';
 const canAct=()=>!game.busy&&!modal.open&&(game.phase==='ready'||isPlaying());
@@ -85,7 +92,7 @@ function drawTile(i,tile){
   const badge=tile.special?'<i class="badge '+tile.special+'"></i>':'';
   el.innerHTML='<span class="tile">'+art(tile.kind)+badge+'</span>';
   el.classList.toggle('power',!!tile.special);
-  el.setAttribute('aria-label',(row(i)+1)+'行'+(col(i)+1)+'列，'+friends[tile.kind]+(powers[tile.special]||''));
+  el.setAttribute('aria-label',(row(i)+1)+'行'+(col(i)+1)+'列，'+friends[tile.kind].name+(powers[tile.special]||''));
 }
 function paint(next){
   game.board=next;
@@ -98,6 +105,7 @@ function hud(){
   $('pointsBar').style.width=Math.min(100,100*game.score/game.goal)+'%';
   $('best').textContent=Math.max(prefs.best[game.diff],game.score);
   const ready=game.phase==='ready';
+  $('tipText').textContent=ready ? game.side+' × '+game.side+' 棋盘 · '+game.kinds+' 种宝可梦' : '交换相邻宝可梦，三个相同就消除';
   $('setup').hidden=!ready;
   $('running').hidden=ready;
   $('hints').textContent=game.hints;
@@ -134,7 +142,9 @@ function setup(diff=prefs.diff,level=prefs.levels[diff],play=false){
   Object.assign(game,{phase:'ready',busy:false,score:0,diff,level,goal:conf.goals[level-1],
     kinds:conf.kinds,remaining:duration,duration,hints:conf.hints,shuffles:conf.shuffles,chain:0});
   prefs.diff=diff;prefs.levels[diff]=level;
-  paint(Match3.create(game.kinds));hud();drawTime();
+  const initial=Match3.create(game.kinds);
+  sizeBoard(initial.length);
+  paint(initial);hud();drawTime();
   if(play)start();
 }
 function start(){
@@ -153,7 +163,7 @@ document.querySelectorAll('[data-diff]').forEach(b=>{
   };
 });
 
-// The 49 buttons stay in place for keyboard and touch. Animate just the artwork.
+// During a turn the buttons stay in place for keyboard and touch. Animate just the artwork.
 function animate(node,frames,duration,easing='ease-out'){
   if(motion.matches||!node.animate)return Promise.resolve();
   return node.animate(frames,{duration,easing}).finished.catch(()=>{});
@@ -170,8 +180,8 @@ function shift(i,dx,dy,fall=false){
 function drop(next,mode){
   const old=new Map(game.board.map((t,i)=>[t.id,i]));
   const sx=cells[1].offsetLeft-cells[0].offsetLeft;
-  const sy=cells[7].offsetTop-cells[0].offsetTop;
-  const above=Array(7).fill(0);
+  const sy=cells[game.side].offsetTop-cells[0].offsetTop;
+  const above=Array(game.side).fill(0);
   next.forEach((t,i)=>{if(!old.has(t.id))above[col(i)]++;});
   paint(next);
   const animations=[];
@@ -199,7 +209,7 @@ function burst(hit,depth,points){
   const mid=hit.cleared[Math.floor(hit.cleared.length/2)];
   if(!motion.matches){
     const label=effect(mid,'bonus'+(depth>1?' chain':''));
-    label.style.left=Math.max(21,Math.min(79,100*(col(mid)+.5)/7))+'%';
+    label.style.left=Math.max(21,Math.min(79,100*(col(mid)+.5)/game.side))+'%';
     label.textContent=(depth>1?depth+' 连消  ':'')+'+'+points;
     animate(label,[{opacity:0,transform:'translate(-50%,0) scale(.5)'},{opacity:1,offset:.18,transform:'translate(-50%,-55%) scale(1.05)'},{opacity:1,offset:.65},{opacity:0,transform:'translate(-50%,-160%)'}],670).then(()=>label.remove());
     for(const i of hit.triggered){
@@ -216,7 +226,7 @@ function burst(hit,depth,points){
     if(!motion.matches){
       for(let j=0;j<(hit.cleared.length>12?2:5);j++){
         const particle=effect(i,'particle'), angle=j*1.256+i,dx=Math.round(30*Math.cos(angle)),dy=Math.round(30*Math.sin(angle));
-        particle.style.background=palette[kind];
+        particle.style.background=friends[kind].color;
         animate(particle,[{opacity:1,transform:'scale(.5)'},{opacity:1,transform:'translate('+dx+'px,'+(dy-8)+'px)'},{opacity:0,transform:'translate('+dx*1.35+'px,'+(dy+16)+'px) scale(.25)'}],355).then(()=>particle.remove());
       }
     }
@@ -307,8 +317,8 @@ board.addEventListener('pointerup',e=>{
   const dx=e.clientX-x,dy=e.clientY-y;
   if(Math.max(Math.abs(dx),Math.abs(dy))<Math.max(9,cells[i].offsetWidth*.28))select(i);
   else{
-    const b=i+(Math.abs(dx)>Math.abs(dy)?Math.sign(dx):7*Math.sign(dy));
-    if(b>=0&&b<49&&adjacent(i,b))move(i,b);
+    const b=i+(Math.abs(dx)>Math.abs(dy)?Math.sign(dx):game.side*Math.sign(dy));
+    if(b>=0&&b<cells.length&&adjacent(i,b))move(i,b);
   }
 });
 board.addEventListener('pointercancel',()=>{gesture=null;});
@@ -318,10 +328,10 @@ board.addEventListener('click',e=>{
 });
 board.addEventListener('keydown',e=>{
   const i=Number(e.target.dataset.i);
-  const d={ArrowUp:-7,ArrowDown:7,ArrowLeft:-1,ArrowRight:1}[e.key];
+  const d={ArrowUp:-game.side,ArrowDown:game.side,ArrowLeft:-1,ArrowRight:1}[e.key];
   if(d){
     e.preventDefault();
-    if(i+d>=0&&i+d<49&&adjacent(i,i+d))focusAt(i+d);
+    if(i+d>=0&&i+d<cells.length&&adjacent(i,i+d))focusAt(i+d);
   }
 });
 $('hint').onclick=()=>{
@@ -360,7 +370,7 @@ function finish(won){
   record();
   if(won){prefs.levels[game.diff]=last?1:game.level+1;save();}
   const title=last?'五关全通！':won?'第 '+game.level+' 关通过！':'时间到！';
-  const face=art(won?5:0).replace('<svg ','<svg class="face" ');
+  const face=art(won?3:5).replace('<svg ','<svg class="face" ');
   const detail=won?'最高 '+game.chain+' 连消 · 剩余 '+Math.ceil(game.remaining/1000)+' 秒':'还差 '+(game.goal-game.score)+' 分就能过关';
   openPanel(title,face+'<p><strong>'+game.score+'</strong> / '+game.goal+' 分</p><p>'+detail+'</p>');
   const next=won?(last?1:game.level+1):game.level;
