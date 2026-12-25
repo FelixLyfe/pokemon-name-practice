@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7bdbff">
+<meta name="description" content="交换相邻团子，三个连成一排就能消除。挑战五关限时三消，试试四连、彩虹与连锁爆发。">
+<title>团子消消乐 · 限时闯关</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 13Q9 14 9 3Q17 1 20 7Q26 1 32 3Q31 13 20 13M5 25Q5 11 20 12T35 25Q37 37 20 37T5 25' fill='%23a4ee69' stroke='%23214949' stroke-width='2'/%3E%3Cpath stroke='%23214949' stroke-width='3' d='M14 21v5m12-5v5'/%3E%3C/svg%3E">
+<link href="./game.css?v=1" rel="stylesheet">
+</head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <!-- Original orchard sprites. Shared highlights are kept separate from the silhouettes. -->
+ <linearGradient id="blue" x1=".35" x2=".55" y2="1"><stop stop-color="#99f7ff"/><stop offset=".46" stop-color="#57caff"/><stop offset="1" stop-color="#3686f3"/></linearGradient>
+ <linearGradient id="sunset" x1=".25" x2=".5" y2="1"><stop stop-color="#ffe288"/><stop offset=".45" stop-color="#ffa040"/><stop offset="1" stop-color="#f86a24"/></linearGradient>
+ <linearGradient id="lime" x1=".3" x2=".55" y2="1"><stop stop-color="#dcff9c"/><stop offset=".48" stop-color="#94ec57"/><stop offset="1" stop-color="#44c55b"/></linearGradient>
+ <linearGradient id="pink" x1=".3" x2=".55" y2="1"><stop stop-color="#ffdeeb"/><stop offset=".48" stop-color="#ffabcf"/><stop offset="1" stop-color="#ff77ae"/></linearGradient>
+ <linearGradient id="violet" x1=".3" x2=".55" y2="1"><stop stop-color="#e4c3ff"/><stop offset=".5" stop-color="#b68bff"/><stop offset="1" stop-color="#8154df"/></linearGradient>
+ <linearGradient id="honey" x1=".4" x2=".5" y2="1"><stop stop-color="#fff7a7"/><stop offset=".42" stop-color="#ffe94f"/><stop offset="1" stop-color="#ffb51b"/></linearGradient>
+ <linearGradient id="ruby" x1=".3" x2=".55" y2="1"><stop stop-color="#ff9785"/><stop offset=".5" stop-color="#ff5161"/><stop offset="1" stop-color="#ec2455"/></linearGradient>
+ <g id="eyes" fill="#292240" stroke="none">
+  <ellipse rx="4.6" ry="6.5" cx="-13"/><ellipse rx="4.6" ry="6.5" cx="13"/>
+  <g fill="#fff"><circle cx="-14.2" cy="-2.5" r="1.9"/><circle cx="11.8" cy="-2.5" r="1.9"/></g>
+ </g>
+ <g id="blush" stroke="none" fill="#ff806f" opacity=".88">
+  <ellipse cx="-22" cy="6" rx="6.2" ry="3.8"/><ellipse cx="22" cy="6" rx="6.2" ry="3.8"/>
+ </g>
+ <path id="gloss" d="M0 0Q2-5 9-7m7-2h.5" fill="none" stroke="white" stroke-width="4.8" stroke-linecap="round" opacity=".78"/>
+ <symbol id="friend0" viewBox="0 0 100 100">
+  <g stroke="#214874" stroke-width="3.7" stroke-linejoin="round">
+   <path fill="url(#blue)" d="M18 52Q20 31 42 25Q33 17 36 10Q39 4 53 19Q66 5 69 13Q71 20 61 26Q78 30 83 49Q99 60 93 73Q90 80 80 77Q69 92 50 92Q26 92 19 78Q5 82 5 69Q5 61 18 52Z"/>
+   <path d="M13 75q6 0 10-10 7 21 29 19 23-1 25-21 3 9 13 10-4 5-10 1Q70 90 50 90 28 91 20 76Z" fill="#3079e0" stroke="none"/>
+   <path d="M23 61q1-20 13-21 7-1 14 5 10-8 18-4 10 4 9 24 1 19-26 21-27 0-28-25" fill="#effeff" stroke="none"/>
+   <use href="#eyes" transform="translate(50 57)"/><use href="#blush" transform="translate(50 58) scale(.91)"/>
+   <path d="M43 63Q50 57 57 63Q55 69 50 69Q45 69 43 63Z" stroke="#8c491b" stroke-width="2.7" fill="#ffbf24"/>
+   <use href="#gloss" transform="translate(26 41) scale(.78)"/>
+  </g>
+ </symbol>
+ <symbol id="friend1" viewBox="0 0 100 100">
+  <g stroke="#773a25" stroke-width="3.8" stroke-linejoin="round">
+   <path d="M14 43Q9 18 15 13Q21 9 35 23Q51 19 65 23Q82 10 87 14Q92 19 86 42Q94 53 91 66Q90 88 50 89Q11 88 9 65Q7 55 14 43Z" fill="url(#sunset)"/>
+   <path d="M20 35 18 20 31 28ZM80 35 82 20 69 28Z" fill="#ff8860" stroke="none"/>
+   <path fill="#d85720" stroke="none" d="M36 25q3 17 7-1l-7 1Zm10-2q4 27 9 0Zm12 1q2 17 7 1ZM11 53q25 5 0 8Zm2 14q20-4 3 7ZM89 53q-25 5 0 8Zm-2 14q-20-4-3 7Z"/>
+   <path fill="#fff0c6" stroke="none" d="M20 68C20 56 41 55 50 61Q75 51 80 68Q77 86 50 86Q23 86 20 68Z"/>
+   <use href="#eyes" transform="translate(50 53) scale(1.16 1)"/>
+   <use href="#blush" transform="translate(50 56) scale(1.1)"/>
+   <path d="M42 65q4 6 8-2 4 8 8 2" fill="none" stroke="#45263a" stroke-linecap="round" stroke-width="2.9"/>
+   <path d="M46 60Q50 58 54 60L50 64Z" fill="#492539" stroke="none"/>
+   <use href="#gloss" transform="translate(21 41) rotate(-10) scale(.73)"/>
+  </g>
+ </symbol>
+ <symbol id="friend2" viewBox="0 0 100 100">
+  <g stroke="#205a42" stroke-width="3.8" stroke-linejoin="round">
+   <path d="M50 33Q40 34 33 30Q22 25 23 10Q44 7 50 21Q56 4 79 7Q78 31 50 33Z" fill="#48c965"/>
+   <path d="m30 16 19 13 19-15" fill="none" stroke="#268f53" stroke-width="3" stroke-linecap="round"/>
+   <path d="M11 64Q11 29 35 28Q50 26 68 29Q88 31 89 64Q92 90 65 91H34Q8 90 11 64Z" fill="url(#lime)"/>
+   <path d="M14 68Q19 82 38 82H63Q82 82 86 66Q88 89 63 89H36Q14 89 14 68Z" fill="#39b866" stroke="none"/>
+   <use href="#gloss" transform="translate(23 46) rotate(-8)"/>
+   <use href="#eyes" transform="translate(50 59) scale(1.17 .96)"/>
+   <use href="#blush" transform="translate(50 59) scale(1.09)"/>
+   <path d="M44 64Q50 72 56 64" fill="none" stroke-width="3.6" stroke-linecap="round"/>
+   <ellipse rx="23" ry="3.8" cx="50" cy="77" fill="#dcff99" opacity=".66" stroke="none"/>
+  </g>
+ </symbol>
+ <symbol id="friend3" viewBox="0 0 100 100">
+  <g stroke="#89375c" stroke-width="3.6" stroke-linejoin="round">
+   <path d="M25 37C3 6 29-10 41 26L43 31Q50 30 57 31C58-3 87-3 80 22L74 37Q89 44 88 66Q87 90 50 91Q13 90 12 66Q10 45 25 37Z" fill="url(#pink)"/>
+   <g fill="#f05e97" stroke="none"><ellipse cx="30" cy="23" rx="5" ry="12" transform="rotate(-25 30 23)"/><ellipse cx="69" cy="22" rx="5" ry="12" transform="rotate(22 69 22)"/></g>
+   <path d="M15 65q7 17 34 17 31 0 36-17-1 24-35 24-35 0-35-24" fill="#f65994" opacity=".54" stroke="none"/>
+   <use href="#gloss" transform="translate(24 50) scale(.83)"/>
+   <use href="#eyes" transform="translate(50 58) scale(1.11 1.06)"/>
+   <g fill="#f7577d" stroke="none"><ellipse cx="27" cy="65" rx="6.6" ry="4.4"/><ellipse cx="73" cy="65" rx="6.6" ry="4.4"/></g>
+   <path d="M43 65q3 5 7-2 3 7 7 2" fill="none" stroke="#62204c" stroke-linecap="round" stroke-width="3"/>
+   <path d="M47 61H53L50 64Z" fill="#9c3861" stroke-width="1.5"/>
+  </g>
+ </symbol>
+ <symbol id="friend4" viewBox="0 0 100 100">
+  <g stroke="#463169" stroke-width="3.7" stroke-linejoin="round">
+   <path d="M24 46 5 36Q1 55 10 67Q18 65 26 75H74Q82 65 90 67Q99 55 95 36L76 46Z" fill="#946bf1"/>
+   <path d="M22 48Q11 2 37 24L42 27Q50 25 58 27Q88 3 78 48Q89 86 50 88Q11 86 22 48Z" fill="url(#violet)"/>
+   <path d="m26 39-2-15 12 9Zm48 0 2-15-12 9Z" stroke="none" fill="#f697cf"/>
+   <path d="M23 62Q29 78 50 78Q71 78 77 61Q76 86 50 86Q23 85 23 62Z" stroke="none" fill="#6840c1"/>
+   <use href="#eyes" transform="translate(50 53) scale(.98 .97)"/>
+   <use href="#blush" transform="translate(50 54) scale(.88)"/>
+   <path d="M40 61Q50 63 60 61Q58 73 50 73Q42 73 40 61Z" fill="#5e2058" stroke="#432151" stroke-width="2.1"/>
+   <path d="M46 71Q50 65 54 71Q50 74 46 71" fill="#ff80a1" stroke="none"/>
+   <path d="M42 62l5 1-3 5Zm16 0-5 1 3 5Z" fill="#fff" stroke="none"/>
+   <use href="#gloss" transform="translate(32 42) scale(.8)"/>
+  </g>
+ </symbol>
+ <symbol id="friend5" viewBox="0 0 100 100">
+  <path d="M40 16Q49-2 60 16L70 32 87 36Q102 40 90 55L77 67 78 82Q77 98 59 88L50 83 36 90Q20 97 22 78L23 66 10 54Q-3 40 15 35L31 32Z" stroke="#835120" stroke-width="3.7" fill="url(#honey)" stroke-linejoin="round"/>
+  <path d="M26 76Q32 82 50 74Q71 83 76 75L76 82Q75 94 50 80Q22 95 25 81Z" stroke="none" fill="#ffad24"/>
+  <use href="#gloss" transform="translate(39 30) rotate(-25) scale(.85)"/>
+  <path d="M31 52q6-11 13 0m12 0q6-11 13 0" fill="none" stroke="#48283b" stroke-width="4.4" stroke-linecap="round"/>
+  <use href="#blush" transform="translate(50 54) scale(.9)"/>
+  <path d="M43 57Q50 59 57 57Q57 68 50 68Q43 68 43 57Z" fill="#ff7679" stroke="#49283d" stroke-width="2.8" stroke-linejoin="round"/>
+ </symbol>
+ <symbol id="friend6" viewBox="0 0 100 100">
+  <path d="M50 19Q91 18 89 48Q85 73 62 89Q50 97 38 89Q17 75 11 48Q7 20 50 19Z" fill="url(#ruby)" stroke="#8c2848" stroke-width="3.8"/>
+  <path d="M50 17Q36 9 25 17L36 25 24 32Q39 36 45 30L50 38 56 30Q67 35 77 32L65 24 76 16Q60 9 54 16L56 6 48 6Z" stroke="#315747" fill="#73dc63" stroke-width="3.1" stroke-linejoin="round"/>
+  <use href="#eyes" transform="translate(50 51) scale(1.08 1)"/>
+  <path d="M45 59Q50 67 55 59" fill="none" stroke-linecap="round" stroke="#662338" stroke-width="3.7"/>
+  <use href="#gloss" transform="translate(17 43) scale(.66)"/>
+  <g fill="#ffeba2"><ellipse cx="27" cy="62" rx="2.3" ry="3.7"/><ellipse cx="73" cy="62" rx="2.3" ry="3.7"/><ellipse cx="39" cy="73" rx="2.3" ry="3.7"/><ellipse cx="61" cy="73" rx="2.3" ry="3.7"/><ellipse cx="50" cy="83" rx="2.3" ry="3.7"/></g>
+ </symbol>
+</defs>
+</svg>
+
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <symbol id="left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+  <symbol id="mute" viewBox="0 0 24 24"><path d="M2 9v6h4l5 4V5L6 9ZM16 10l5 5m0-5-5 5"/></symbol>
+  <symbol id="volume" viewBox="0 0 24 24"><path d="M2 9v6h4l5 4V5L6 9ZM15 9q3 3 0 6m3-10q6 7 0 14"/></symbol>
+  <symbol id="helpIcon" viewBox="0 0 24 24"><path d="M7.5 7.5Q8 3 12 3a4.8 4.8 0 0 1 2.8 8.7Q12 13 12 15"/><circle cx="12" cy="20" r="1.6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="flag" viewBox="0 0 32 32"><path fill="#ff6d5b" d="M6 5Q12 1 18 5q5 3 10 0v16q-5 3-10 0-6-4-12 1Z"/><path d="M6 3v26"/><path d="M11 8v8" stroke="#ffd8ba" stroke-width="2"/></symbol>
+  <symbol id="cup" viewBox="0 0 32 32"><path fill="#ffdc56" d="M9 6H3q0 11 9 11m11-11h6q0 11-9 11M8 3h16q1 15-8 18Q7 18 8 3ZM16 21v6m-6 2h12"/><path d="M12 7q0 5 2 7" stroke="white" stroke-width="2.3"/></symbol>
+  <symbol id="clock" viewBox="0 0 32 32"><path fill="#ccefff" d="M13 2h7v6h-7zM5 6l3 3m19-3-3 3"/><circle cx="16" cy="18" r="12" fill="#fff9ef"/><path d="M16 11v7l5 2" stroke="#f44f4f" stroke-width="3"/></symbol>
+  <symbol id="star" viewBox="0 0 32 32"><path d="M13 5q3-7 6 0l3 5 6 1q5 1 1 6l-4 4 .6 6q0 5-5 2l-4.6-2.6-5 2.6q-5 3-5-2l1-6-4-4q-4-5 1-6l6-1Z" fill="#ffcf38"/><path d="m14 11 2-4" stroke="white" stroke-width="2.5"/></symbol>
+  <symbol id="spark" viewBox="0 0 40 46"><path d="M20 2Q23 19 38 23Q23 26 20 44Q18 26 2 23Q18 19 20 2Z" fill="#ffed62" stroke="#22456b" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6.5 5q0-3 3-1.5l11 7q2 1.5 0 3l-11 7Q6.5 22 6.5 19Z" fill="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="shuffleIcon" viewBox="0 0 24 24"><path d="M3 6h1q3.5 0 5 3M3 18h1C11 18 11 6 18 6h3m-4-4 4 4-4 4m-3 5q2 3 4 3h3m-4-4 4 4-4 4"/></symbol>
+  <symbol id="bulb" viewBox="0 0 24 24"><path fill="#ffe957" d="M9 17q0-1-2-3a7 7 0 1 1 10 0q-2 2-2 3Z"/><path d="M10 20h4m-3 2h2m-1-5v-5l-2-2m2 2 2-2" stroke-width="1.9"/></symbol>
+  <symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="5"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="swapIcon" viewBox="0 0 24 24"><path d="M3 8h17l-4-4m5 12H4l4 4"/></symbol>
+ </defs>
+</svg>
+<div class="world"><svg class="meadow" viewBox="0 0 1600 960" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#58c6fa"/><stop offset=".4" stop-color="#99e1ff"/><stop offset=".74" stop-color="#f6fdda"/></linearGradient>
+  <linearGradient id="pasture" x1="0" y1="0" x2=".1" y2="1"><stop stop-color="#dbfa83"/><stop offset=".56" stop-color="#abe86b"/><stop offset="1" stop-color="#73d269"/></linearGradient>
+  <linearGradient id="bush" x1=".1" x2=".36" y2=".94"><stop stop-color="#91e287"/><stop offset=".5" stop-color="#51c381"/><stop offset="1" stop-color="#218c78"/></linearGradient>
+  <linearGradient id="cloudFill" x1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".72" stop-color="#fffcf2"/><stop offset="1" stop-color="#d2f2ff"/></linearGradient>
+  <g id="cloud">
+   <path d="M0 87Q1 61 35 57Q38 30 81 36C103-16 176-7 187 40Q215 18 239 52Q284 53 298 87Q152 99 0 87Z" fill="url(#cloudFill)"/>
+   <path d="M60 99H185M214 98h34" fill="none" stroke="#e9fbff" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g id="roundTree">
+   <path d="M0 0Q-31-1-26-43Q-23-96 0-98Q26-99 29-40Q34 0 0 0Z" fill="url(#bush)"/>
+   <path d="M-18-55q1-20 11-29" fill="none" stroke="#c8f88b" stroke-width="6" stroke-linecap="round"/>
+   <path d="M0 21V-51M0-17l-11-13M0-32l10-8" stroke="#47916b" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g id="bushes">
+   <path d="M-4 93Q-15 44 25 47 19 18 48 20 49-1 73-1 94-1 102 22Q133 10 145 39Q161 39 180 55 212 34 230 76L231 118H-2Z" fill="url(#bush)"/>
+   <path d="M34 40q0-12 12-12m12-10q6-13 19-10m38 23q8-3 15 6" fill="none" stroke="#c3ef79" stroke-linecap="round" stroke-width="7"/>
+  </g>
+  <g id="blade">
+   <path d="M0 0V-113l21-5-9 89H0" fill="#fff7d6" stroke="#b77b53" stroke-width="4" stroke-linejoin="round"/>
+   <path d="M0-109v75l6-1 5-76Z" fill="#ffcd88"/>
+   <path d="M0-92l17-3M0-70l15-3M0-48l12-2" stroke="#d9a277" stroke-width="3"/>
+  </g>
+  <path id="leaf" d="M0 18Q-4 4-17-2Q-6-3 3 7Q3-2 12-12Q9 0 10 9 22-3 32 1 17 9 15 18Z"/>
+  <g id="daisy">
+   <path d="M-1 28V1m0 20q-10-15-22-13-2 10 22 13M0 17Q10 4 20 7q0 9-20 10" fill="#3dba78" stroke="#3dba78" stroke-width="3"/>
+   <path fill="currentColor" d="M-5-6C-15-21 9-25 7-8C18-20 30 1 10 3C27 13 8 27 2 10C-1 29-22 21-11 6C-31 11-26-13-5-6Z"/>
+   <circle r="7" fill="#ffb231"/><circle cx="-1" cy="-2" r="4.3" fill="#ffe35c"/>
+  </g>
+  <g id="fence" fill="#fff2d7" stroke="#d6c49a" stroke-width="2.5" stroke-linejoin="round">
+   <path d="M0-42h222v13H0Z"/>
+   <path id="post" d="M0 0v-58l10-10 10 10V0Z"/>
+   <use href="#post" x="49"/><use href="#post" x="98"/><use href="#post" x="147"/><use href="#post" x="196"/>
+  </g>
+ </defs>
+ <path d="M0 0H1600V960H0Z" fill="url(#sky)"/>
+ <g fill="#b0eeff" opacity=".23"><path d="M410 0h180L0 492V305Z"/><path d="M617 0h60L0 644V567Z"/><path d="M737 0h290L1600 431v202Z"/></g>
+ <use href="#cloud" transform="translate(-160 120) scale(1.65)"/>
+ <use href="#cloud" transform="translate(391 47) scale(.65)" opacity=".8"/>
+ <use href="#cloud" transform="translate(1112 56) scale(.76)"/>
+ <use href="#cloud" transform="translate(1317 162) scale(1.47)"/>
+ <use href="#cloud" transform="translate(107 292) scale(.62)" opacity=".74"/>
+ <use href="#cloud" transform="translate(1220 347) scale(.72)" opacity=".7"/>
+ <path d="M0 370Q50 345 81 405Q144 373 204 434Q269 423 292 460Q450 400 503 490L1194 478Q1244 389 1349 407Q1402 348 1483 390C1508 332 1568 333 1600 359V710H0Z" fill="#e7faff"/>
+ <path d="M0 452Q62 485 95 540Q194 478 240 512Q370 571 445 571L1089 519Q1187 456 1318 507Q1449 551 1504 480Q1540 433 1600 438V774H0Z" fill="#8ddad1"/>
+ <path d="M0 505Q140 600 242 550Q397 482 509 585L1188 610Q1328 465 1396 529T1600 501V778H0Z" fill="#68cab2"/>
+ <path d="M0 529Q94 568 238 603T623 594L1012 580Q1194 655 1600 518V766H0Z" fill="#8cdc92"/>
+ <g fill="#247a96" opacity=".58"><path d="M237 216q15-6 24 4 9-12 25-9-12 2-24 17-12-10-25-12M1251 184q6-4 16 1 7-10 20-7-10 3-19 13-9-6-17-7M1284 211q6-4 16 1 7-10 20-7-10 3-19 13-9-6-17-7"/></g>
+ <g transform="translate(155 500)">
+  <path d="M-32-2-54 151H54L33-2Z" fill="#fff8cf" stroke="#d3a372" stroke-width="4"/>
+  <path d="M15 2 27 145H52L30-2Z" fill="#ecc997"/>
+  <path d="M-47-4Q-44-39 0-62Q44-41 47-4Q0 6-47-4Z" stroke="#c45945" stroke-width="4" fill="#ff7557"/>
+  <path d="M-16 150v-35a16 16 0 0 1 32 0v35M-9 61V47a9 9 0 0 1 18 0v14Z" fill="#4895aa" stroke="#b47856" stroke-width="4"/>
+  <path d="M-42 80H42" stroke="#b68260" stroke-width="6"/>
+  <g transform="rotate(30)"><use href="#blade"/><use href="#blade" transform="rotate(90)"/><use href="#blade" transform="rotate(180)"/><use href="#blade" transform="rotate(270)"/><circle r="15" fill="#ffc357" stroke="#ac6942" stroke-width="5"/></g>
+ </g>
+ <g transform="translate(1458 564)" stroke-linejoin="round" stroke-width="4">
+   <path d="M-72 9V-68h21v77" fill="#fff6cb" stroke="#c37552"/>
+   <path d="M-81 80V4H60L87 80Z" fill="#ffddaa" stroke="#c37552"/>
+   <path d="M-92 9-55-54H44L86 9Z" fill="#ff8b5b" stroke="#c55f42"/>
+   <path d="M-18 80V7l52-62L82 7V80Z" fill="#fff4d1" stroke="#c37552"/>
+   <path d="M-32 8 33-61 94 8" fill="none" stroke="#d7573f" stroke-width="15" stroke-linecap="round"/>
+   <path d="M14 80V46a18 18 0 0 1 36 0V80M-63 30h26v27h-26Z" fill="#499cad" stroke="#b56e48"/>
+   <circle cx="33" cy="0" r="11" fill="#92d3ee" stroke="#b56e48"/>
+ </g>
+ <use href="#roundTree" transform="translate(37 623) scale(1.5)"/><use href="#roundTree" transform="translate(89 649) scale(1.01)"/>
+ <use href="#roundTree" transform="translate(243 650) scale(1.23)"/>
+ <use href="#roundTree" transform="translate(1359 646) scale(1.34)"/>
+ <use href="#roundTree" transform="translate(1572 620) scale(1.5)"/>
+ <use href="#bushes" transform="translate(-21 600) scale(.8)"/>
+ <use href="#bushes" transform="translate(1498 602) scale(.68)"/>
+ <path d="M0 623Q253 628 465 707T1097 697Q1428 572 1600 627V960H0Z" fill="url(#pasture)"/>
+ <path d="M0 654Q215 654 468 728Q156 651 0 686ZM1600 643Q1460 621 1161 722Q1430 668 1600 675Z" fill="#effda7"/>
+ <path d="M152 647Q45 690 203 715T438 787L574 785Q422 710 224 697T167 647Z" fill="#ffdf97"/>
+ <use href="#fence" transform="translate(-65 717) rotate(3) scale(.9)"/>
+ <use href="#fence" transform="translate(1395 728) rotate(-8) scale(1.1)"/>
+ <g fill="#74cb6d"><use href="#leaf" x="304" y="818"/><use href="#leaf" x="1252" y="847"/><use href="#leaf" x="108" y="752"/><use href="#leaf" x="1506" y="785"/></g>
+ <use href="#bushes" transform="translate(-15 761) scale(1.9 2)"/>
+ <use href="#bushes" transform="translate(1611 748) scale(-1.86 2.08)"/>
+ <path d="M0 785Q104 860 284 824T695 868T1050 855Q1228 794 1378 830Q1524 850 1600 773V960H0Z" fill="#65c975"/>
+ <path d="M0 843Q172 871 319 854Q456 870 541 902Q766 932 1027 888Q1228 827 1392 871Q1535 874 1600 837V960H0Z" fill="#87dc70"/>
+ <g fill="#48b87c"><use href="#leaf" x="442" y="911"/><use href="#leaf" x="1140" y="935"/><use href="#leaf" x="584" y="934"/><use href="#leaf" x="1399" y="873"/></g>
+ <use href="#bushes" transform="translate(-35 843) scale(1.52)"/>
+ <use href="#bushes" transform="translate(1280 866) scale(1.84)"/>
+ <g color="#fffdf5">
+  <use href="#daisy" transform="translate(77 835) rotate(-17) scale(1.4)"/><use href="#daisy" transform="translate(128 867) rotate(18) scale(.88)"/>
+  <use href="#daisy" transform="translate(1460 865) rotate(-9) scale(1.54)"/><use href="#daisy" transform="translate(1516 809) rotate(12) scale(.86)"/>
+  <use href="#daisy" transform="translate(1330 818) rotate(-17) scale(.62)"/><use href="#daisy" transform="translate(266 784) scale(.7)"/>
+  <use href="#daisy" transform="translate(384 884) scale(.7)"/><use href="#daisy" transform="translate(1197 884) scale(.79)"/>
+ </g>
+ <g color="#fff27a"><use href="#daisy" transform="translate(1494 884) rotate(16)"/><use href="#daisy" transform="translate(1417 821) rotate(12) scale(.87)"/><use href="#daisy" transform="translate(228 871) rotate(17) scale(1.3)"/><use href="#daisy" transform="translate(51 756) scale(.8)"/></g>
+ <g color="#ff9caf"><use href="#daisy" transform="translate(1559 861) rotate(-11) scale(1.42)"/><use href="#daisy" transform="translate(291 913) rotate(15) scale(1.09)"/><use href="#daisy" transform="translate(171 840) rotate(11) scale(.91)"/></g>
+</svg>
+</div>
+<header>
+ <a class="navButton" id="homeLink" href="../" aria-label="返回训练室"><svg><use href="#left"/></svg><span>返回训练室</span></a>
+ <nav aria-label="游戏设置">
+  <button id="sound" class="navButton" aria-label="开启音效" aria-pressed="false"><svg><use href="#mute"/></svg></button>
+  <button id="help" class="navButton" title="玩法说明" aria-label="玩法说明"><svg><use href="#helpIcon"/></svg></button>
+ </nav>
+</header>
+<main>
+ <h1 aria-label="团子消消乐"><svg viewBox="0 0 374 112" aria-hidden="true">
+   <use href="#spark" x="0" y="47" width="25" height="33"/><use href="#spark" x="337" y="13" width="33" height="37"/>
+   <use href="#spark" x="348" y="57" width="17" height="20"/>
+   <g stroke-linejoin="round" transform="translate(0 4)" stroke-width="21" stroke="#ffffff" fill="#ffffff" text-anchor="middle" font-weight="1000" font-size="64" font-family="Hiragino Sans GB,PingFang SC,Microsoft YaHei,sans-serif">
+    <text x="60" y="81" transform="rotate(-10 60 59)">团</text><text x="121" y="74" transform="rotate(-5 121 54)">子</text>
+    <text x="184" y="72" transform="rotate(-2 184 55)">消</text><text x="247" y="74" transform="rotate(6 247 55)">消</text><text x="309" y="81" transform="rotate(9 309 55)">乐</text>
+   </g>
+   <g stroke-linejoin="round" transform="translate(0 6)" stroke-width="16" stroke="#183967" fill="#183967" text-anchor="middle" font-weight="1000" font-size="64" font-family="Hiragino Sans GB,PingFang SC,Microsoft YaHei,sans-serif">
+    <text x="60" y="81" transform="rotate(-10 60 59)">团</text><text x="121" y="74" transform="rotate(-5 121 54)">子</text>
+    <text x="184" y="72" transform="rotate(-2 184 55)">消</text><text x="247" y="74" transform="rotate(6 247 55)">消</text><text x="309" y="81" transform="rotate(9 309 55)">乐</text>
+   </g>
+   <g stroke-linejoin="round" transform="translate(0 0)" stroke-width="14" stroke="#193b67" fill="#193b67" text-anchor="middle" font-weight="1000" font-size="64" font-family="Hiragino Sans GB,PingFang SC,Microsoft YaHei,sans-serif">
+    <text x="60" y="81" transform="rotate(-10 60 59)">团</text><text x="121" y="74" transform="rotate(-5 121 54)">子</text>
+    <text x="184" y="72" transform="rotate(-2 184 55)">消</text><text x="247" y="74" transform="rotate(6 247 55)">消</text><text x="309" y="81" transform="rotate(9 309 55)">乐</text>
+   </g>
+   <g stroke-linejoin="round" transform="translate(0 0)" stroke-width="2.1" stroke="#ffda36" fill="#ffda36" text-anchor="middle" font-weight="1000" font-size="64" font-family="Hiragino Sans GB,PingFang SC,Microsoft YaHei,sans-serif">
+    <text fill="#fffce9" stroke="#fffce9" x="60" y="81" transform="rotate(-10 60 59)">团</text><text fill="#fffce9" stroke="#fffce9" x="121" y="74" transform="rotate(-5 121 54)">子</text>
+    <text x="184" y="72" transform="rotate(-2 184 55)">消</text><text x="247" y="74" transform="rotate(6 247 55)">消</text><text x="309" y="81" transform="rotate(9 309 55)">乐</text>
+   </g>
+  </svg></h1>
+ <section class="panel" aria-label="关卡信息">
+  <div class="readout">
+   <div class="stageLine">
+    <strong><svg><use href="#flag"/></svg>第 <span id="level">1</span> 关 <small>/ 5</small></strong>
+    <span class="record" title="本难度单关最高分"><svg><use href="#cup"/></svg>最佳 <b id="best">0</b></span>
+   </div>
+   <div class="stat scoreStat">
+    <div class="metric"><svg><use href="#star"/></svg><span>得分</span><strong id="score">0</strong><small>/ <b id="goal">600</b></small></div>
+    <div class="meter"><div id="pointsBar"></div></div>
+   </div>
+   <div class="stat timeStat">
+    <div class="metric"><svg><use href="#clock"/></svg><span>剩余时间</span><strong id="time">01:15</strong></div>
+    <div class="meter"><div id="timerBar"></div></div>
+   </div>
+  </div>
+  <div class="lower">
+   <div id="setup">
+    <div class="modeTabs" role="group" aria-label="选择游戏难度">
+      <button data-diff="0">简单</button><button data-diff="1" aria-pressed="true">标准</button><button data-diff="2">困难</button>
+    </div>
+    <button class="primary" id="start"><svg><use href="#play"/></svg>开始闯关</button>
+   </div>
+   <div id="running" hidden>
+    <div class="tools">
+     <button class="minor" id="hint"><svg><use href="#bulb"/></svg>提示 <b id="hints">2</b></button>
+     <button class="minor" id="shuffle"><svg><use href="#shuffleIcon"/></svg>洗牌 <b id="shuffles">1</b></button>
+    </div>
+    <button id="pause" class="primary"><svg><use href="#pauseIcon"/></svg>暂停游戏</button>
+   </div>
+   <p id="tip"><svg><use href="#swapIcon"/></svg>交换相邻团子，连成三个就消除</p>
+  </div>
+ </section>
+ <section class="tray" aria-label="三消棋盘">
+  <div id="board" role="group" aria-label="七行七列。滑动或依次点击相邻团子交换位置。"></div>
+  <div id="effects" aria-hidden="true"></div>
+  <div id="banner" hidden></div>
+ </section>
+</main>
+<dialog id="modal" aria-labelledby="heading">
+ <h2 id="heading"></h2>
+ <div id="message"></div>
+ <div id="choices"></div>
+</dialog>
+<template id="rules">
+ <div class="guide">
+  <p>滑动，或依次点选相邻的两个团子，交换位置。横向或纵向连成三个即可消除，无效交换会自动换回。</p>
+  <p>每个团子 <b>10 分</b>。连续掉落消除时，得分倍率逐次增加，最高 5 倍。倒计时结束前达到目标就能进入下一关。</p>
+  <div><i class="badge row"></i><span><b>四个成线</b>　再次消除时清掉整行或整列。</span></div>
+  <div><i class="badge burst"></i><span><b>连成 T 或 L</b>　再次消除时清掉周围九格。</span></div>
+  <div><i class="badge rainbow"></i><span><b>五个成线</b>　与旁边的团子交换，清掉同类。</span></div>
+  <p>两个强化团子也能直接互换并一起触发。没有可用的交换时，棋盘会免费重排。</p>
+ </div>
+</template>
+<p id="announce" class="sr" role="status" aria-live="polite"></p>
+<script src="./engine.js?v=1"></script>
+<script src="./game.js?v=1"></script>
+</body>
+</html>

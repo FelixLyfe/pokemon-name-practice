@@ -8,7 +8,7 @@
 <meta name="description" content="全国图鉴九个世代共 1,025 种宝可梦看图认名练习。随机不重复，可自选任意世代组合，也可以集中复习错题。">
 <title>宝可梦训练室 · 道馆认名练习</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' stroke='%2321293e' stroke-width='3' fill='white'/%3E%3Cpath fill='%23ff574c' stroke='%2321293e' stroke-width='3' d='M2 20a18 18 0 0 1 36 0Z'/%3E%3Ccircle cx='20' cy='20' r='6' fill='white' stroke='%2321293e' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="./style.css?v=3">
+<link rel="stylesheet" href="./style.css?v=4">
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -38,10 +38,16 @@
 <header><div class="container top">
  <h1><svg viewBox="0 0 67 49" width="64" height="49" aria-hidden="true"><path d="M4 15h13M0 24h12M8 33h8" stroke="#20283a" stroke-width="3.6" stroke-linecap="round"/><use href="#ball" x="14" y="1" width="47" height="47"/><use href="#spark" x="51" y="0" width="16" height="19"/></svg>宝可梦训练室</h1>
  <nav aria-label="练习工具">
-  <a id="gachaLink" class="cap" href="./gacha/" title="宝可梦扭蛋机" aria-label="扭蛋机">
-   <svg viewBox="0 0 28 28" aria-hidden="true"><g transform="rotate(26 14 14)" stroke="currentColor" stroke-width="2.2"><circle cx="14" cy="14" r="11.3" fill="white"/><path d="M2.7 14A11.3 11.3 0 0 1 25.3 14Q14 18 2.7 14Z" fill="#ff594e"/><path d="M7 10q1-2 3-3" stroke-linecap="round" stroke="#fff"/></g></svg>
-   <span>扭蛋机</span>
-  </a>
+  <div class="gameLinks">
+   <a id="matchLink" class="cap" href="./match3/" title="团子消消乐">
+    <svg viewBox="0 0 28 28" aria-hidden="true"><g stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M9 6Q4 6 3 13L1.6 20Q1 26 6 23L10.5 19H17.5L22 23Q27 26 26.4 20L25 13Q24 6 19 6Z" fill="white"/><path d="M6 13h6M9 10v6"/></g><circle cx="18" cy="14" r="1.75" fill="#1681c7"/><circle cx="21.6" cy="11" r="1.75" fill="#fa5146"/></svg>
+    <span>消消乐</span>
+   </a>
+   <a id="gachaLink" class="cap" href="./gacha/" title="宝可梦扭蛋机" aria-label="扭蛋机">
+    <svg viewBox="0 0 28 28" aria-hidden="true"><g transform="rotate(26 14 14)" stroke="currentColor" stroke-width="2.2"><circle cx="14" cy="14" r="11.3" fill="white"/><path d="M2.7 14A11.3 11.3 0 0 1 25.3 14Q14 18 2.7 14Z" fill="#ff594e"/><path d="M7 10q1-2 3-3" stroke-linecap="round" stroke="#fff"/></g></svg>
+    <span>扭蛋机</span>
+   </a>
+  </div>
   <button class="cap" id="mistakes" title="错题本"><svg><use href="#book"/></svg>错题本<span id="missCount">0</span></button>
   <button class="cap round" id="audio" aria-label="开启音效" aria-pressed="false"><svg><use href="#mute"/></svg></button>
   <button class="cap round" id="how" title="练习说明" aria-label="练习说明"><svg><use href="#help"/></svg></button>

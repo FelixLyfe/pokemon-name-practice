@@ -313,37 +313,43 @@ button.primary:active,button.cap:active,button.round:active,#enlarge:active{box-
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-#gachaLink{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;font-weight:700;color:var(--ink);background:var(--sun)}
-#gachaLink svg{height:23px;width:23px}
+.gameLinks{display:flex;gap:inherit}
+.gameLinks a{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;font-weight:700;color:var(--ink);white-space:nowrap}
+.gameLinks svg{height:23px;width:23px}
+#gachaLink{background:var(--sun)}
 #gachaLink:hover{background:#ffe980}
-#gachaLink:active{transform:translateY(2px);box-shadow:none}
-.top:has(#gachaLink) h1{white-space:nowrap}
-@media(max-width:600px){
- .top:has(#gachaLink) nav{gap:6px}
- #gachaLink{padding-inline:9px;gap:4px;font-size:13px}
- #gachaLink svg{width:19px;height:19px}
+#matchLink{background:#97e7d2}
+#matchLink:hover{background:#c2f3e5}
+.gameLinks a:active{transform:translateY(2px);box-shadow:none}
+.top:has(.gameLinks) h1{white-space:nowrap}
+@media(max-width:920px){
+ .top:has(.gameLinks) nav{gap:7px}
+ .gameLinks a{padding-inline:10px;gap:5px;font-size:14px}
+ .gameLinks svg{width:20px;height:20px}
 }
-@media(max-width:560px){
- #gachaLink svg,.top:has(#gachaLink) #mistakes svg{display:none}
- #gachaLink,.top:has(#gachaLink) #mistakes{padding-inline:7px}
- .top:has(#gachaLink) h1{font-size:17px;gap:2px}
- .top:has(#gachaLink) h1 svg{width:34px}
- .top:has(#gachaLink) nav{gap:5px}
- .top:has(#gachaLink) #missCount{padding-inline:4px;font-size:11px}
+@media(max-width:800px){
+ .top:has(.gameLinks) h1{font-size:19px;gap:3px}
+ .top:has(.gameLinks) h1 svg{width:40px}
+ .top:has(.gameLinks) #mistakes{padding-inline:7px}
+}
+@media(min-width:601px) and (max-width:800px){
+ .top:has(.gameLinks) #mistakes svg{display:none}
+ .gameLinks a{padding-inline:7px}
+}
+@media(max-width:600px){
+ .top:has(.gameLinks){display:grid;grid-template-columns:1fr auto auto auto;grid-template-rows:56px auto;gap:0 8px;height:auto;padding-bottom:12px}
+ .top:has(.gameLinks) nav{display:contents}
+ .gameLinks{grid-area:2/1/3/-1;gap:10px}
+ .gameLinks a{flex:1}
 }
 @media(max-width:419px){
- .top:has(#gachaLink) .cap#mistakes{font-size:0;gap:2px;padding-inline:5px}
- .top:has(#gachaLink) .cap#mistakes svg{display:block;width:18px}
+ .top:has(.gameLinks) h1{font-size:17px;gap:2px}
+ .top:has(.gameLinks) h1 svg{width:34px}
+ .top:has(.gameLinks) #mistakes svg{display:none}
+ .top:has(.gameLinks) #missCount{padding-inline:4px;font-size:11px}
 }
-@media(max-width:385px){
- .top:has(#gachaLink) h1{font-size:15.5px}
- .top:has(#gachaLink) h1 svg{width:30px}
- .top:has(#gachaLink) nav{gap:4px}
- .top:has(#gachaLink) .round,#gachaLink,.top:has(#gachaLink) #mistakes{height:31px}
- .top:has(#gachaLink) .round{width:31px}
- #gachaLink{font-size:12px;padding-inline:6px}
-}
-@media(max-width:359px){
- .top:has(#gachaLink) h1 svg{display:none}
- .top:has(#gachaLink) nav{gap:3px}
+@media(max-width:374px){
+ .top:has(.gameLinks){column-gap:5px}
+ .top:has(.gameLinks) .cap#mistakes{font-size:0;gap:2px;padding-inline:5px}
+ .top:has(.gameLinks) .cap#mistakes svg{display:block;width:18px}
 }
