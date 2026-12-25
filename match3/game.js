@@ -26,7 +26,7 @@ function save(){try {localStorage.setItem(storageKey,JSON.stringify(prefs));}cat
 
 const game={phase:'ready',level:1,diff:1,score:0,board:[],busy:false};
 const board=$('board'), modal=$('modal');
-let session=0, selection=-1, gesture=null, bannerTimer, hintTimer, audioContext;
+let session=0, selection=-1, gesture=null, audioContext;
 let cells=[];
 function sizeBoard(count){
   if(cells.length===count)return;
@@ -75,13 +75,12 @@ $('sound').onclick=()=>{prefs.sound=!prefs.sound;syncSound();save();tone(740);};
 
 function message(text,delay=1100){
   $('announce').textContent=text;
-  clearTimeout(bannerTimer);
   $('banner').textContent=text;
   $('banner').hidden=false;
-  bannerTimer=setTimeout(()=>$('banner').hidden=true,delay);
+  game.bannerUntil=game.duration-game.remaining+delay;
 }
 function clearMarks(){
-  clearTimeout(hintTimer);
+  game.hintUntil=0;
   for(const c of cells)c.classList.remove('hinted','selected');
   selection=-1;
 }
@@ -123,6 +122,13 @@ function drawTime(){
 function tick(){
   if(!isPlaying())return;
   game.remaining=Math.max(0,game.deadline-performance.now());
+  // Hints and reshuffle notices use playing time, so pausing freezes them too.
+  const elapsed=game.duration-game.remaining;
+  if(game.hintUntil && elapsed>=game.hintUntil)clearMarks();
+  if(game.bannerUntil && elapsed>=game.bannerUntil){
+    game.bannerUntil=0;
+    $('banner').hidden=true;
+  }
   drawTime();
   if(!game.busy && game.remaining===0)finish(false);
 }
@@ -136,11 +142,15 @@ function setup(diff=prefs.diff,level=prefs.levels[diff],play=false){
   $('effects').replaceChildren();
   if(modal.open)modal.close();
   gesture=null;
-  clearMarks();clearTimeout(bannerTimer);$('banner').hidden=true;
+  clearMarks();
+  $('banner').hidden=true;
+  $('banner').textContent='';
+  $('announce').textContent='';
   cells.forEach(c=>c.classList.remove('moving'));
   const conf=CONFIG[diff],duration=(conf.seconds-5*(level-1))*1000;
   Object.assign(game,{phase:'ready',busy:false,score:0,diff,level,goal:conf.goals[level-1],
-    kinds:conf.kinds,remaining:duration,duration,hints:conf.hints,shuffles:conf.shuffles,chain:0});
+    kinds:conf.kinds,remaining:duration,duration,deadline:0,bannerUntil:0,
+    hints:conf.hints,shuffles:conf.shuffles,chain:0});
   prefs.diff=diff;prefs.levels[diff]=level;
   const initial=Match3.create(game.kinds);
   sizeBoard(initial.length);
@@ -159,7 +169,10 @@ $('start').onclick=start;
 document.querySelectorAll('[data-diff]').forEach(b=>{
   b.onclick=()=>{
     const diff=+b.dataset.diff;
-    if(game.phase==='ready'&&game.diff!==diff){setup(diff);tone(440+diff*70);save();}
+    if(game.phase!=='ready'||game.diff===diff)return;
+    setup(diff,1);
+    save();
+    tone(440+diff*70);
   };
 });
 
@@ -341,7 +354,8 @@ $('hint').onclick=()=>{
   game.hints--;clearMarks();hud();
   pair.forEach(i=>cells[i].classList.add('hinted'));
   $('announce').textContent='交换第 '+(row(pair[0])+1)+' 行第 '+(col(pair[0])+1)+' 列和第 '+(row(pair[1])+1)+' 行第 '+(col(pair[1])+1)+' 列';
-  hintTimer=setTimeout(clearMarks,3400);tone(830);
+  game.hintUntil=game.duration-game.remaining+3400;
+  tone(830);
 };
 $('shuffle').onclick=()=>reshuffle();
 
@@ -382,6 +396,8 @@ function freeze(){
   if(!isPlaying())return false;
   tick();
   if(!isPlaying())return false;
+  // A retry can interrupt a scored cascade before settle() runs.
+  record();
   game.phase='paused';gesture=null;
   document.querySelector('.tray').getAnimations({subtree:true}).forEach(a=>a.pause());
   return true;
@@ -398,7 +414,7 @@ function pause(){
   openPanel('游戏暂停','<p>'+CONFIG[game.diff].name+' · 第 '+game.level+' 关</p><p>还剩 '+$('time').textContent+'，已得 '+game.score+' 分</p>');
   option('resume','继续游戏','primary',resume);
   option('retry','重新挑战本关','minor',()=>setup(game.diff,game.level,true));
-  option('options','返回选难度','quiet',()=>{record();setup();});
+  option('options','返回选难度','quiet',()=>setup());
 }
 function closeGuide(){
   if(game.phase==='paused')resume();else modal.close();
